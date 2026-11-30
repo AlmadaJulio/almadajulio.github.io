@@ -15,10 +15,8 @@
         extend: {
           colors: {
             navyDeep: '#070E24',
-            navyCard: '#0D1838',
-            royalStart: '#1D4ED8',
-            royalMid: '#3B82F6',
-            royalLight: '#60A5FA',
+            royalStart: '#1E40AF',
+            royalMid: '#2563EB',
             iceBg: '#F4F7FC',
             ink: '#0F172A',
             slateMuted: '#475569'
@@ -33,141 +31,124 @@
   </script>
   <style>
     .hero-royal {
-      background: radial-gradient(circle at 50% 0%, #60A5FA 0%, #2563EB 45%, #1E3A8A 100%);
+      background: linear-gradient(135deg, #0F296E 0%, #1D4ED8 55%, #3B82F6 100%);
     }
-    .glass-pill {
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+    .glass-surface {
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
-    .glass-dark-card {
-      background: linear-gradient(180deg, rgba(29, 78, 216, 0.22) 0%, rgba(13, 24, 56, 0.9) 100%);
-      border: 1px solid rgba(96, 165, 250, 0.22);
+    .glass-dark {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(147, 197, 253, 0.16);
     }
   </style>
 </head>
 <body class="bg-iceBg text-ink antialiased selection:bg-blue-600 selection:text-white">
 
-  <!-- HERO + NAVBAR (Estilo TokenX Azul Royal) -->
-  <div class="hero-royal relative overflow-hidden text-white">
-    <!-- Navbar flutuante -->
-    <header class="mx-auto flex max-w-6xl items-center justify-between px-6 pt-6">
+  <!-- HERO + NAVBAR -->
+  <div class="hero-royal text-white">
+    <header class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
       <a href="#" class="flex items-center gap-2.5 font-semibold tracking-tight text-white">
-        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-sm font-bold text-blue-700 shadow-sm">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-xs font-bold text-blue-800">
           JA
         </span>
         <span class="font-mono text-sm">julioalmada.dev</span>
       </a>
 
-      <nav class="glass-pill hidden items-center gap-7 rounded-full px-7 py-2.5 text-xs font-medium text-white/90 md:flex">
+      <nav class="hidden items-center gap-8 text-sm text-blue-100/90 md:flex">
         <a href="#projetos" class="transition hover:text-white">Projetos</a>
         <a href="#solucoes" class="transition hover:text-white">Soluções</a>
-        <a href="#stack" class="transition hover:text-white">Stack & Arquitetura</a>
+        <a href="#stack" class="transition hover:text-white">Stack</a>
         <a href="#contato" class="transition hover:text-white">Contato</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
-        <a href="https://github.com/AlmadaJulio" target="_blank" rel="noopener" class="glass-pill hidden rounded-full px-4 py-2 text-xs font-medium text-white transition hover:bg-white/25 sm:inline-block">
-          GitHub
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/AlmadaJulio" target="_blank" rel="noopener" class="hidden font-mono text-xs text-blue-100 transition hover:text-white sm:inline-block">
+          GitHub ↗
         </a>
-        <a href="#contato" class="rounded-full bg-white px-5 py-2 text-xs font-semibold text-blue-700 shadow-sm transition hover:bg-blue-50">
-          Falar comigo
+        <a href="#contato" class="rounded-lg bg-white px-4 py-2 text-xs font-semibold text-blue-800 transition hover:bg-blue-50">
+          Contato
         </a>
       </div>
     </header>
 
-    <!-- Conteúdo Central do Hero -->
-    <section class="mx-auto max-w-5xl px-6 pt-16 text-center md:pt-20">
-      <div class="glass-pill mx-auto inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-white">
-        <span class="h-2 w-2 rounded-full bg-emerald-300"></span>
-        Engenharia de Software • Sistemas de Gestão • Análise de Dados
+    <!-- Layout assimétrico: Texto à esquerda, Mockup à direita -->
+    <section class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-10 lg:grid-cols-12 lg:py-20">
+      <div class="lg:col-span-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-blue-200">
+          Backend • Sistemas • Dados
+        </p>
+
+        <h1 class="mt-4 text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl">
+          Sistemas e dados para operações reais.
+        </h1>
+
+        <p class="mt-5 text-sm leading-relaxed text-blue-100/90 sm:text-base">
+          Crio aplicações em Python/FastAPI, gestão financeira e RH, arquiteturas <em>offline-first</em> e painéis analíticos focados em clareza e confiabilidade.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#projetos" class="rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-blue-800 transition hover:bg-blue-50">
+            Ver Projetos
+          </a>
+          <a href="#solucoes" class="glass-surface rounded-lg px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/15">
+            Soluções sob medida
+          </a>
+        </div>
       </div>
 
-      <h1 class="mx-auto mt-7 max-w-3xl text-4xl font-bold leading-tight tracking-tight text-white md:text-6xl">
-        Sistemas inteligentes e dados para operações reais
-      </h1>
-
-      <p class="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-blue-100 md:text-base">
-        Desenvolvo aplicações backend, plataformas de gestão financeira e RH, sistemas <em>offline-first</em> e painéis analíticos que trazem controle e previsibilidade para empresas.
-      </p>
-
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-        <a href="#projetos" class="rounded-full bg-white px-7 py-3 text-sm font-semibold text-blue-700 shadow-md transition hover:bg-blue-50">
-          Explorar Projetos →
-        </a>
-        <a href="#solucoes" class="glass-pill rounded-full px-7 py-3 text-sm font-medium text-white transition hover:bg-white/25">
-          Soluções para Negócios
-        </a>
-      </div>
-
-      <!-- Mockup Visual do Sistema Financeiro & RH (Referência 1 e 3) -->
-      <div class="mx-auto mt-14 max-w-5xl rounded-t-2xl border border-b-0 border-white/30 bg-white/95 p-3 text-left text-ink shadow-2xl backdrop-blur-md md:p-5">
-        <!-- Barra superior da janela -->
-        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-          <div class="flex items-center gap-2">
-            <span class="h-3 w-3 rounded-full bg-rose-400"></span>
-            <span class="h-3 w-3 rounded-full bg-amber-400"></span>
-            <span class="h-3 w-3 rounded-full bg-emerald-400"></span>
-            <span class="ml-3 rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-500">
-              backoffice.julioalmada.dev • Gestão Financeira & RH Multi-CNPJ
+      <!-- Mockup Limpo do Backoffice Financeiro & RH -->
+      <div class="lg:col-span-7">
+        <div class="rounded-2xl border border-white/20 bg-white p-4 text-left text-ink shadow-2xl sm:p-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
+              <span class="ml-2.5 font-mono text-[11px] text-slate-400">
+                backoffice • financeiro & rh
+              </span>
+            </div>
+            <span class="rounded bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-blue-700">
+              FastAPI • SQL
             </span>
           </div>
-          <span class="rounded-full bg-blue-50 px-3 py-1 font-mono text-[11px] font-medium text-blue-700">
-            Python • FastAPI • SQL
-          </span>
-        </div>
 
-        <!-- Corpo do Dashboard Preview -->
-        <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-12">
-          <!-- Sidebar simulada -->
-          <div class="hidden rounded-xl bg-slate-50 p-3 md:col-span-3 md:block">
-            <p class="px-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Módulos</p>
-            <ul class="mt-2 space-y-1 text-xs font-medium">
-              <li class="rounded-lg bg-blue-600 px-3 py-2 text-white">Visão Geral & Caixa</li>
-              <li class="rounded-lg px-3 py-2 text-slate-600">Contas a Pagar / Receber</li>
-              <li class="rounded-lg px-3 py-2 text-slate-600">Aprovação de Orçamentos</li>
-              <li class="rounded-lg px-3 py-2 text-slate-600">RH & Fechamento Mensal</li>
-              <li class="rounded-lg px-3 py-2 text-slate-600">Auditoria de Ponto</li>
-            </ul>
+          <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+              <p class="text-[11px] text-slate-500">Fluxo Mensal</p>
+              <p class="mt-1 text-lg font-bold text-slate-900">R$ 148.920</p>
+              <span class="mt-1 inline-block font-mono text-[11px] text-emerald-600">+12,4%</span>
+            </div>
+            <div class="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+              <p class="text-[11px] text-slate-500">Conciliação</p>
+              <p class="mt-1 text-lg font-bold text-slate-900">99,4%</p>
+              <span class="mt-1 inline-block font-mono text-[11px] text-blue-600">Multi-CNPJ</span>
+            </div>
+            <div class="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+              <p class="text-[11px] text-slate-500">Equipe & RH</p>
+              <p class="mt-1 text-lg font-bold text-slate-900">Em dia</p>
+              <span class="mt-1 inline-block font-mono text-[11px] text-slate-500">Fechamento</span>
+            </div>
           </div>
 
-          <!-- Área de Métricas e Gráfico -->
-          <div class="space-y-4 md:col-span-9">
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div class="rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm">
-                <p class="text-xs text-slate-500">Fluxo Operacional (Mês)</p>
-                <p class="mt-1 text-xl font-bold text-slate-900">R$ 148.920,00</p>
-                <span class="mt-1 inline-block rounded bg-emerald-50 px-2 py-0.5 font-mono text-[11px] text-emerald-700">+12,4% vs mês anterior</span>
-              </div>
-              <div class="rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm">
-                <p class="text-xs text-slate-500">Conciliação Automática</p>
-                <p class="mt-1 text-xl font-bold text-slate-900">99,4%</p>
-                <span class="mt-1 inline-block rounded bg-blue-50 px-2 py-0.5 font-mono text-[11px] text-blue-700">Multi-CNPJ ativo</span>
-              </div>
-              <div class="rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm">
-                <p class="text-xs text-slate-500">Fechamento de Equipe</p>
-                <p class="mt-1 text-xl font-bold text-slate-900">Em dia</p>
-                <span class="mt-1 inline-block rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600">Vales & Ocorrências</span>
-              </div>
+          <div class="mt-4 rounded-xl border border-slate-100 bg-slate-50/50 p-4">
+            <div class="flex items-center justify-between text-xs text-slate-500">
+              <span class="font-medium text-slate-700">Movimentação por Centro de Custo</span>
+              <span class="font-mono text-[11px]">Preview</span>
             </div>
-
-            <!-- Barras visuais de movimento -->
-            <div class="rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm">
-              <div class="flex items-center justify-between">
-                <p class="text-xs font-semibold text-slate-700">Movimentação Financeira & Centro de Custos</p>
-                <span class="font-mono text-[11px] text-slate-400">Preview de Interface</span>
-              </div>
-              <div class="mt-4 flex h-24 items-end gap-2">
-                <div class="h-12 flex-1 rounded-t bg-blue-200"></div>
-                <div class="h-16 flex-1 rounded-t bg-blue-400"></div>
-                <div class="h-10 flex-1 rounded-t bg-blue-200"></div>
-                <div class="h-20 flex-1 rounded-t bg-blue-600"></div>
-                <div class="h-14 flex-1 rounded-t bg-blue-300"></div>
-                <div class="h-24 flex-1 rounded-t bg-blue-600"></div>
-                <div class="h-16 flex-1 rounded-t bg-emerald-400"></div>
-                <div class="h-20 flex-1 rounded-t bg-blue-500"></div>
-              </div>
+            <div class="mt-3 flex h-20 items-end gap-2">
+              <div class="h-10 flex-1 rounded-t bg-blue-200"></div>
+              <div class="h-14 flex-1 rounded-t bg-blue-400"></div>
+              <div class="h-9 flex-1 rounded-t bg-blue-200"></div>
+              <div class="h-16 flex-1 rounded-t bg-blue-600"></div>
+              <div class="h-12 flex-1 rounded-t bg-blue-300"></div>
+              <div class="h-20 flex-1 rounded-t bg-blue-600"></div>
+              <div class="h-14 flex-1 rounded-t bg-blue-400"></div>
             </div>
           </div>
         </div>
@@ -175,81 +156,233 @@
     </section>
   </div>
 
-  <!-- SEÇÃO 1: PROJETOS & ESTUDOS DE CASO (Foco Vagas + Previews) -->
+  <!-- SEÇÃO 1: PROJETOS -->
   <section id="projetos" class="mx-auto max-w-6xl px-6 py-24">
-    <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-      <div>
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">01 / Portfólio de Engenharia</span>
-        <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Sistemas & Estudos de Caso</h2>
-      </div>
-      <p class="max-w-md text-sm text-slateMuted">
-        Arquiteturas desenvolvidas para resolver gargalos reais de operação, atendimento, finanças e análise de dados.
+    <div class="max-w-xl">
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">01 / Projetos</p>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Estudos de Caso</h2>
+      <p class="mt-2 text-sm text-slateMuted">
+        Projetos práticos voltados a operação local, gestão financeira/RH, automação e análise de dados.
       </p>
     </div>
 
     <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
-      <!-- Projeto 1: Salão Vez -->
-      <article class="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-        <!-- Mini Preview Visual da Fila -->
-        <div class="bg-gradient-to-br from-blue-600 to-indigo-800 p-6 text-white">
-          <div class="rounded-xl bg-white/10 p-4 backdrop-blur-sm border border-white/15">
+      <!-- Salão Vez -->
+      <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <div class="border-b border-slate-100 bg-blue-50/60 p-6">
+          <div class="rounded-xl border border-blue-100 bg-white p-4">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-mono text-blue-100">Painel de Atendimento • Local</span>
-              <span class="rounded-full bg-emerald-400/20 px-2.5 py-0.5 font-mono text-[11px] text-emerald-200">Offline-First</span>
+              <span class="font-mono font-medium text-blue-700">Fila & Recepção</span>
+              <span class="rounded bg-blue-50 px-2 py-0.5 font-mono text-[11px] text-blue-700">Offline-First</span>
             </div>
             <div class="mt-3 grid grid-cols-3 gap-2 text-center">
-              <div class="rounded-lg bg-white/10 p-2.5">
-                <p class="text-[10px] text-blue-200">Em Atendimento</p>
-                <p class="mt-0.5 text-lg font-bold">06</p>
+              <div class="rounded-lg bg-slate-50 p-2">
+                <p class="text-[10px] text-slate-500">Atendendo</p>
+                <p class="mt-0.5 text-base font-bold text-slate-900">06</p>
               </div>
-              <div class="rounded-lg bg-white/20 p-2.5">
+              <div class="rounded-lg bg-blue-600 p-2 text-white">
                 <p class="text-[10px] text-blue-100">Na Fila</p>
-                <p class="mt-0.5 text-lg font-bold">04</p>
+                <p class="mt-0.5 text-base font-bold">04</p>
               </div>
-              <div class="rounded-lg bg-white/10 p-2.5">
-                <p class="text-[10px] text-blue-200">Tempo Médio</p>
-                <p class="mt-0.5 text-lg font-bold">14m</p>
+              <div class="rounded-lg bg-slate-50 p-2">
+                <p class="text-[10px] text-slate-500">Espera Média</p>
+                <p class="mt-0.5 text-base font-bold text-slate-900">14m</p>
               </div>
             </div>
           </div>
         </div>
-
-        <div class="p-7">
-          <h3 class="text-xl font-bold text-slate-900">Salão Vez — Gestão de Filas e Recepção</h3>
-          <p class="mt-2.5 text-sm leading-relaxed text-slateMuted">
-            Sistema web local de fila inteligente projetado para operar continuamente mesmo sem internet, com atualização em tempo real, backup automatizado e acesso remoto seguro.
+        <div class="p-6">
+          <h3 class="text-lg font-bold text-slate-900">Salão Vez — Gestão de Filas</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slateMuted">
+            Sistema local para organizar filas de atendimento sem depender de conexão externa, com atualizações rápidas, backup automático e acesso remoto seguro.
           </p>
-          <div class="mt-5 flex flex-wrap gap-1.5 font-mono text-[11px] text-blue-700">
-            <span class="rounded-md bg-blue-50 px-2.5 py-1">Python</span>
-            <span class="rounded-md bg-blue-50 px-2.5 py-1">FastAPI</span>
-            <span class="rounded-md bg-blue-50 px-2.5 py-1">SQLite WAL</span>
-            <span class="rounded-md bg-blue-50 px-2.5 py-1">HTMX</span>
-            <span class="rounded-md bg-blue-50 px-2.5 py-1">Tailwind</span>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-blue-700">
+            <span class="rounded bg-blue-50 px-2 py-0.5">Python</span>
+            <span class="rounded bg-blue-50 px-2 py-0.5">FastAPI</span>
+            <span class="rounded bg-blue-50 px-2 py-0.5">SQLite WAL</span>
+            <span class="rounded bg-blue-50 px-2 py-0.5">HTMX</span>
           </div>
         </div>
       </article>
 
-      <!-- Projeto 2: Backoffice Financeiro & RH -->
-      <article class="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-        <div class="bg-gradient-to-br from-slate-800 to-blue-950 p-6 text-white">
-          <div class="rounded-xl bg-white/10 p-4 backdrop-blur-sm border border-white/15">
+      <!-- Backoffice Financeiro & RH -->
+      <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <div class="border-b border-slate-100 bg-slate-50 p-6">
+          <div class="rounded-xl border border-slate-200/80 bg-white p-4">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-mono text-blue-200">Módulo Financeiro & Pessoal</span>
-              <span class="rounded-full bg-blue-400/20 px-2.5 py-0.5 font-mono text-[11px] text-blue-200">Multi-CNPJ</span>
+              <span class="font-mono font-medium text-slate-700">Financeiro & RH</span>
+              <span class="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600">Multi-CNPJ</span>
             </div>
             <div class="mt-3 space-y-2 text-xs">
-              <div class="flex items-center justify-between rounded-lg bg-white/10 px-3 py-2">
-                <span>Aprovação de Despesas</span>
-                <span class="font-mono text-emerald-300">Concluído</span>
+              <div class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
+                <span class="text-slate-700">Contas a Pagar / Receber</span>
+                <span class="font-mono text-blue-600">Ativo</span>
               </div>
-              <div class="flex items-center justify-between rounded-lg bg-white/10 px-3 py-2">
-                <span>Fechamento de Folha & Vales</span>
-                <span class="font-mono text-blue-200">Integrado</span>
+              <div class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
+                <span class="text-slate-700">Rotinas de Equipe & Vales</span>
+                <span class="font-mono text-slate-500">Modular</span>
               </div>
             </div>
           </div>
         </div>
+        <div class="p-6">
+          <h3 class="text-lg font-bold text-slate-900">Backoffice Financeiro & RH</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slateMuted">
+            Plataforma modular para centralizar fluxo de caixa, aprovações, ocorrências de colaboradores e fechamento mensal em um único ambiente.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-blue-700">
+            <span class="rounded bg-blue-50 px-2 py-0.5">Python</span>
+            <span class="rounded bg-blue-50 px-2 py-0.5">FastAPI</span>
+            <span class="rounded bg-blue-50 px-2 py-0.5">SQLAlchemy</span>
+            <span class="rounded bg-blue-50 px-2 py-0.5">Tailwind</span>
+          </div>
+        </div>
+      </article>
 
-        <div class="p-7">
-          <h3 class="text-xl font-bold text-slate-900">Backoffice Financeiro & RH</h3>
-          <p class="mt
+      <!-- Saúde do Ponto -->
+      <article class="rounded-2xl border border-slate-200 bg-white p-6">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs font-medium text-blue-600">Automação & KPIs</span>
+          <a href="https://github.com/AlmadaJulio" target="_blank" rel="noopener" class="font-mono text-xs text-slate-500 hover:text-blue-600">GitHub ↗</a>
+        </div>
+        <h3 class="mt-3 text-lg font-bold text-slate-900">Saúde do Ponto</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slateMuted">
+          Automação para importação de marcações, cálculo de jornadas, conciliação de divergências e emissão de relatórios em PDF.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-600">
+          <span class="rounded bg-slate-100 px-2 py-0.5">Excel VBA</span>
+          <span class="rounded bg-slate-100 px-2 py-0.5">ETL</span>
+          <span class="rounded bg-slate-100 px-2 py-0.5">PDF</span>
+        </div>
+      </article>
+
+      <!-- BI & Analytics -->
+      <article class="rounded-2xl border border-slate-200 bg-white p-6">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs font-medium text-blue-600">Data Analytics</span>
+          <a href="https://github.com/AlmadaJulio" target="_blank" rel="noopener" class="font-mono text-xs text-slate-500 hover:text-blue-600">GitHub ↗</a>
+        </div>
+        <h3 class="mt-3 text-lg font-bold text-slate-900">Dashboards & Indicadores Operacionais</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slateMuted">
+          Modelagem de dados e painéis em Power BI e Python para acompanhamento de custos, projetos e indicadores gerenciais.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-600">
+          <span class="rounded bg-slate-100 px-2 py-0.5">Power BI</span>
+          <span class="rounded bg-slate-100 px-2 py-0.5">SQL</span>
+          <span class="rounded bg-slate-100 px-2 py-0.5">Python</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 2: VITRINE DE SOLUÇÕES -->
+  <section id="solucoes" class="bg-navyDeep py-24 text-white">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="max-w-xl">
+        <p class="font-mono text-xs uppercase tracking-widest text-blue-300">02 / Vitrine de Soluções</p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight">Soluções para empresas</h2>
+        <p class="mt-2 text-sm text-blue-100/75">
+          Ferramentas sob medida ou adaptáveis para organizar rotinas e reduzir trabalho manual.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div class="glass-dark rounded-2xl p-6">
+          <span class="font-mono text-xs text-blue-300">01</span>
+          <h3 class="mt-2 text-lg font-bold">Atendimento & Filas</h3>
+          <p class="mt-2 text-sm leading-relaxed text-blue-100/75">
+            Controle de recepção e chamadas com operação estável mesmo sem internet.
+          </p>
+        </div>
+
+        <div class="glass-dark rounded-2xl p-6">
+          <span class="font-mono text-xs text-blue-300">02</span>
+          <h3 class="mt-2 text-lg font-bold">Financeiro & RH</h3>
+          <p class="mt-2 text-sm leading-relaxed text-blue-100/75">
+            Fluxo de caixa, contas, vales e fechamento mensal em um fluxo claro.
+          </p>
+        </div>
+
+        <div class="glass-dark rounded-2xl p-6">
+          <span class="font-mono text-xs text-blue-300">03</span>
+          <h3 class="mt-2 text-lg font-bold">Automação & BI</h3>
+          <p class="mt-2 text-sm leading-relaxed text-blue-100/75">
+            Eliminação de planilhas repetitivas, relatórios automáticos e indicadores.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 3: STACK -->
+  <section id="stack" class="mx-auto max-w-6xl px-6 py-24">
+    <p class="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">03 / Stack</p>
+    <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Tecnologias</h2>
+
+    <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-slate-200 bg-white p-5">
+        <h3 class="font-mono text-xs font-semibold uppercase text-blue-600">Backend</h3>
+        <ul class="mt-3 space-y-1.5 text-sm text-slateMuted">
+          <li>Python • FastAPI</li>
+          <li>SQLAlchemy • Alembic</li>
+          <li>APIs REST</li>
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-5">
+        <h3 class="font-mono text-xs font-semibold uppercase text-blue-600">Banco de Dados</h3>
+        <ul class="mt-3 space-y-1.5 text-sm text-slateMuted">
+          <li>SQLite (WAL)</li>
+          <li>PostgreSQL • SQL Server</li>
+          <li>Modelagem & Backup</li>
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-5">
+        <h3 class="font-mono text-xs font-semibold uppercase text-blue-600">Frontend</h3>
+        <ul class="mt-3 space-y-1.5 text-sm text-slateMuted">
+          <li>HTMX • Jinja2</li>
+          <li>Tailwind CSS</li>
+          <li>HTML • JavaScript</li>
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-5">
+        <h3 class="font-mono text-xs font-semibold uppercase text-blue-600">Dados & Ops</h3>
+        <ul class="mt-3 space-y-1.5 text-sm text-slateMuted">
+          <li>Power BI • Excel VBA</li>
+          <li>SAP • TOTVS Protheus</li>
+          <li>Git • Tailscale</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" class="border-t border-slate-200 bg-white py-16">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 md:flex-row md:items-center">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Vamos conversar?</h2>
+        <p class="mt-1 text-sm text-slateMuted">Curitiba, PR • Vagas remotas/híbridas ou projetos sob medida</p>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <a href="mailto:dev.almada@gmail.com" class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700">
+          dev.almada@gmail.com
+        </a>
+        <a href="https://github.com/AlmadaJulio" target="_blank" rel="noopener" class="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:border-blue-600 hover:text-blue-600">
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:border-blue-600 hover:text-blue-600">
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-200 bg-iceBg py-8 text-center font-mono text-xs text-slateMuted">
+    © 2026 Júlio Almada • julioalmada.dev
+  </footer>
+
+</body>
+</html>
