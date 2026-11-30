@@ -1,10 +1,143 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <title>Júlio Almada | Software & Data</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Júlio Almada — Software Engineering, Sistemas & Dados</title>
+  <meta name="description" content="Portfólio de Júlio Almada. Desenvolvimento Backend, Sistemas de Gestão Offline-First, Automação e Análise de Dados." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0B0C',
+            surface: '#121316',
+            surfaceLight: '#1A1C21',
+            gold: '#C9A24B',
+            teal: '#2CB1A6',
+            cream: '#F7F4EE',
+            muted: '#9CA3AF'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0B0B0C;
+      color: #F7F4EE;
+    }
+    .glass-card {
+      background: rgba(18, 19, 22, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(201, 162, 75, 0.38);
+      transform: translateY(-2px);
+    }
+    .subtle-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+  </style>
 </head>
-<body style="background:#0B0B0C;color:#F7F4EE;font-family:sans-serif;display:grid;place-items:center;height:100vh;margin:0;">
-  <h1>julioalmada.dev — Em breve</h1>
-</body>
-</html>
+<body class="antialiased selection:bg-gold/20 selection:text-gold">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 border-b border-white/[0.06] bg-obsidian/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="#" class="font-mono text-sm font-medium tracking-wider text-cream">
+        julioalmada<span class="text-gold">.dev</span>
+      </a>
+      <nav class="hidden items-center gap-8 text-sm text-muted md:flex">
+        <a href="#projetos" class="transition hover:text-cream">Projetos</a>
+        <a href="#solucoes" class="transition hover:text-cream">Soluções</a>
+        <a href="#stack" class="transition hover:text-cream">Stack & Arquitetura</a>
+        <a href="#contato" class="transition hover:text-cream">Contato</a>
+      </nav>
+      <a href="#contato" class="rounded-lg border border-gold/40 bg-gold/10 px-4 py-2 text-xs font-medium text-gold transition hover:bg-gold hover:text-obsidian">
+        Iniciar conversa
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="subtle-grid relative overflow-hidden border-b border-white/[0.06] py-24 md:py-32">
+    <div class="pointer-events-none absolute -top-32 left-1/2 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-gold/10 blur-[120px]"></div>
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="max-w-3xl">
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-surface px-3.5 py-1.5 text-xs text-muted">
+          <span class="h-2 w-2 rounded-full bg-teal"></span>
+          Disponível para oportunidades Tech & Projetos sob medida
+        </div>
+
+        <h1 class="text-4xl font-semibold leading-tight tracking-tight text-cream md:text-6xl">
+          Engenharia de software e dados aplicada a <span class="text-gold">operações reais</span>.
+        </h1>
+
+        <p class="mt-6 text-base leading-relaxed text-muted md:text-lg">
+          Desenvolvo sistemas backend leves, arquiteturas <em>offline-first</em>, automações e painéis analíticos que eliminam gargalos operacionais e trazem previsibilidade para negócios.
+        </p>
+
+        <!-- Dual CTA: Vagas vs Vitrine -->
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a href="#projetos" class="rounded-lg bg-gold px-6 py-3 text-sm font-medium text-obsidian transition hover:bg-gold/90">
+            Ver Estudos de Caso
+          </a>
+          <a href="#solucoes" class="rounded-lg border border-white/15 bg-surface px-6 py-3 text-sm font-medium text-cream transition hover:border-teal/60 hover:text-teal">
+            Soluções para Empresas
+          </a>
+          <a href="https://github.com/AlmadaJulio" target="_blank" rel="noopener" class="px-3 py-3 font-mono text-xs text-muted transition hover:text-cream">
+            github.com/AlmadaJulio ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Destaques Rápidos -->
+      <div class="mt-16 grid grid-cols-1 gap-4 border-t border-white/[0.07] pt-10 sm:grid-cols-3">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-teal">Backend & Sistemas</p>
+          <p class="mt-1 text-sm text-cream/90">APIs em Python/FastAPI, SQLite (WAL), modelagem relacional e deploy resiliente.</p>
+        </div>
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-gold">Dados & Automação</p>
+          <p class="mt-1 text-sm text-cream/90">ETL, indicadores operacionais, Power BI, SQL e automação de rotinas críticas.</p>
+        </div>
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-muted">Visão de Negócio</p>
+          <p class="mt-1 text-sm text-cream/90">Experiência prática em finanças, controladoria, RH e processos administrativos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 1: Estudos de Caso (Foco Recrutadores & Arquitetura) -->
+  <section id="projetos" class="mx-auto max-w-6xl px-6 py-24">
+    <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-gold">01 / Portfólio Técnico</span>
+        <h2 class="mt-2 text-3xl font-semibold tracking-tight text-cream">Projetos & Estudos de Caso</h2>
+      </div>
+      <p class="max-w-md text-sm text-muted">
+        Sistemas construídos para resolver problemas reais de atendimento, finanças, RH e análise de indicadores.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <!-- Card 1 -->
+      <article class="glass-card flex flex-col justify-between rounded-2xl p-7">
+        <div>
+          <div class="flex items-center justify-between gap-4">
+            <span class="rounded-md bg-teal/10 px-2.5 py-1 font-mono text-xs text-teal">Produção • Offline-First</span>
+            <span class="font-mono text-xs text-muted">2026
