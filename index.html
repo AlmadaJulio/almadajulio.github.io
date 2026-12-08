@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Júlio Almada — Sistemas, Automação &amp; Dados em Curitiba</title>
-  <meta name="description" content="Júlio Almada em Curitiba – PR. Desenvolvimento de sistemas sob medida, arquiteturas offline-first, automação de rotinas e análise de dados." />
+  <title>Júlio Almada — Sistemas Sob Medida, Automação &amp; Dados</title>
+  <meta name="description" content="Portfólio e vitrine comercial de Júlio Almada em Curitiba – PR. Sistemas web offline-first, automação de processos, gestão financeira/RH e análise de dados." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -14,252 +14,338 @@
       theme: {
         extend: {
           colors: {
-            surface: '#F6F7F5',
-            panel: '#FFFFFF',
-            darkSlate: '#111827',
-            ink: '#111827',
-            muted: '#4B5563',
-            tealBrand: '#0F766E',
-            tealLight: '#14B8A6',
-            goldAccent: '#B45309'
+            obsidian: '#0B1117',
+            obsidianCard: '#121B24',
+            alabaster: '#F7F8FA',
+            pure: '#FFFFFF',
+            ink: '#0F172A',
+            muted: '#475569',
+            accent: '#0D9488',
+            accentBright: '#2DD4BF',
+            warm: '#D97706'
           },
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace']
+          },
+          boxShadow: {
+            window: '0 24px 60px -15px rgba(15, 23, 42, 0.18)',
+            card: '0 8px 24px -6px rgba(15, 23, 42, 0.06)'
           }
         }
       }
     }
   </script>
   <style>
-    .case-tab[aria-selected="true"] {
-      background-color: #111827;
-      color: #FFFFFF;
-      border-color: #111827;
+    .hero-glow {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(20, 184, 166, 0.16), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(217, 119, 6, 0.10), transparent 40%),
+        #0B1117;
     }
-    .shot-pill[aria-selected="true"] {
-      background-color: #0F766E;
+    .project-pill[aria-selected="true"] {
+      background-color: #0D9488;
       color: #FFFFFF;
-      border-color: #0F766E;
+      border-color: #0D9488;
+      box-shadow: 0 6px 18px -4px rgba(13, 148, 136, 0.45);
+    }
+    .screen-btn[aria-selected="true"] {
+      background-color: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
     }
   </style>
 </head>
-<body class="bg-surface text-ink antialiased selection:bg-tealBrand selection:text-white">
+<body class="bg-alabaster text-ink antialiased selection:bg-accent selection:text-white">
 
-  <!-- TOPO -->
-  <header class="sticky top-0 z-30 border-b border-stone-200/80 bg-surface/90 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+  <!-- HERO ESCURO COM RESPIRO E DESTAQUE -->
+  <div class="hero-glow text-white">
+    <header class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
       <a href="#" class="flex items-center gap-3">
-        <span class="flex h-8 w-8 items-center justify-center rounded-md bg-darkSlate font-mono text-xs font-medium text-white">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-teal-400/30 bg-teal-500/15 font-mono text-xs font-medium text-accentBright">
           JA
         </span>
-        <div>
-          <span class="block text-sm font-semibold tracking-tight text-ink">Júlio Almada</span>
-          <span class="block font-mono text-[11px] text-muted">Curitiba – PR</span>
+        <div class="leading-tight">
+          <span class="block text-sm font-semibold tracking-tight text-white">Júlio Almada</span>
+          <span class="block font-mono text-[11px] text-slate-400">julioalmada.dev • Curitiba</span>
         </div>
       </a>
 
-      <nav class="hidden items-center gap-7 text-sm text-muted md:flex">
-        <a href="#vitrine" class="transition hover:text-ink">Na prática</a>
-        <a href="#atuacao" class="transition hover:text-ink">Como ajudo</a>
-        <a href="#historico" class="transition hover:text-ink">Base &amp; stack</a>
-        <a href="#contato" class="transition hover:text-ink">Contato</a>
+      <nav class="hidden items-center gap-8 text-sm text-slate-300 md:flex">
+        <a href="#cases" class="transition hover:text-white">Projetos</a>
+        <a href="#curitiba" class="transition hover:text-white">Empresas &amp; Vagas</a>
+        <a href="#experiencia" class="transition hover:text-white">Base &amp; Stack</a>
+        <a href="#contato" class="transition hover:text-white">Contato</a>
       </nav>
 
       <div class="flex items-center gap-3">
-        <a href="https://github.com/AlmadaJulio" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-muted transition hover:text-ink">
+        <a href="https://github.com/AlmadaJulio" target="_blank" rel="noopener noreferrer" class="hidden rounded-lg border border-white/15 px-3.5 py-2 font-mono text-xs text-slate-200 transition hover:border-white/30 hover:bg-white/5 sm:inline-block">
           GitHub ↗
         </a>
-        <a href="#contato" class="rounded-md bg-tealBrand px-3.5 py-2 text-xs font-medium text-white transition hover:bg-teal-800">
-          Falar comigo
+        <a href="#contato" class="rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-white transition hover:bg-teal-600">
+          Conversar
         </a>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- ABERTURA -->
-  <section class="mx-auto max-w-6xl px-6 pb-16 pt-12 md:pt-16">
-    <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-      <div class="lg:col-span-8">
-        <p class="font-mono text-xs uppercase tracking-wider text-tealBrand">
-          Sistemas sob medida • Automação • Análise de dados
-        </p>
-        <h1 class="mt-3 text-3xl font-bold leading-[1.15] tracking-tight text-ink sm:text-5xl">
-          Ferramentas feitas para rodar no dia a dia de operações reais.
-        </h1>
-        <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">
-          Tenho mais de dez anos de rotina administrativa, financeira e de projetos antes de atuar com software e dados. Desenvolvo sistemas locais que não param sem internet, automações que cortam trabalho manual e painéis que ajudam a enxergar onde o dinheiro e o tempo estão indo.
-        </p>
-      </div>
-
-      <div class="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-        <a href="#vitrine" class="rounded-md bg-darkSlate px-4 py-2.5 text-sm font-medium text-white transition hover:bg-stone-800">
-          Ver telas e cases
-        </a>
-        <a href="mailto:dev.almada@gmail.com" class="rounded-md border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-ink transition hover:border-stone-400">
-          dev.almada@gmail.com
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- VITRINE INTERATIVA DE CASES COM TELAS -->
-  <section id="vitrine" class="border-y border-stone-200 bg-white py-16">
-    <div class="mx-auto max-w-6xl px-6">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-wider text-muted">Portfólio visual</p>
-          <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">O que já foi construído</h2>
+    <section class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 pb-16 pt-10 lg:grid-cols-12 lg:pb-24 lg:pt-14">
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-slate-300">
+          <span class="h-2 w-2 rounded-full bg-accentBright"></span>
+          Curitiba – PR • Sistemas Sob Medida, Automação &amp; Dados
         </div>
-        <p class="text-xs text-muted">Clique na imagem para ampliar os detalhes.</p>
+
+        <h1 class="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
+          Sistemas e dados que funcionam onde a operação acontece.
+        </h1>
+
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-[17px]">
+          Construo aplicações web <em class="text-white not-italic font-medium">offline-first</em>, fluxos financeiros e de RH, automações com Python/SQL/VBA e dashboards operacionais. Mais de 10 anos de rotina administrativa, financeira e de projetos por trás de cada regra de negócio.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a href="#cases" class="rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-teal-950/50 transition hover:bg-teal-500">
+            Explorar projetos
+          </a>
+          <a href="#curitiba" class="rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10">
+            Soluções para empresas
+          </a>
+        </div>
       </div>
 
-      <!-- Seletor de Case -->
-      <div role="tablist" aria-label="Cases do portfólio" class="mt-7 flex flex-wrap gap-2">
-        <button type="button" role="tab" aria-selected="true" data-case-tab="analytics" class="case-tab rounded-md border border-stone-300 px-3.5 py-2 text-xs font-medium text-ink transition">
-          Operational Analytics (BI + ETL)
-        </button>
-        <button type="button" role="tab" aria-selected="false" data-case-tab="fila" class="case-tab rounded-md border border-stone-300 px-3.5 py-2 text-xs font-medium text-ink transition">
-          Fila em Tempo Real (Offline-First)
-        </button>
-        <button type="button" role="tab" aria-selected="false" data-case-tab="financeiro" class="case-tab rounded-md border border-stone-300 px-3.5 py-2 text-xs font-medium text-ink transition">
-          Backoffice Financeiro &amp; RH
-        </button>
-        <button type="button" role="tab" aria-selected="false" data-case-tab="ponto" class="case-tab rounded-md border border-stone-300 px-3.5 py-2 text-xs font-medium text-ink transition">
-          Saúde do Ponto (VBA + PDF)
-        </button>
-      </div>
+      <!-- Painel lateral sintético de resumo técnico/operacional -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl border border-white/10 bg-obsidianCard/90 p-6 shadow-2xl">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <span class="font-mono text-xs text-slate-400">frentes de entrega</span>
+            <span class="rounded-md bg-teal-500/15 px-2.5 py-1 font-mono text-[11px] text-accentBright">pronto p/ produção</span>
+          </div>
 
-      <!-- Conteúdo do Case Ativo -->
-      <div id="case-panel" class="mt-6 rounded-xl border border-stone-200 bg-surface p-5 sm:p-7">
-        <!-- Preenchido e alternado via JavaScript -->
-      </div>
-    </div>
-  </section>
+          <div class="mt-5 space-y-4">
+            <div class="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-white">Sistemas Offline-First</span>
+                <span class="font-mono text-xs text-accentBright">FastAPI • SQLite</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                Filas, recepção, telas locais e rotinas com backup automático e operação estável mesmo sem internet.
+              </p>
+            </div>
 
-  <!-- COMO AJUDO EMPRESAS E TIMES -->
-  <section id="atuacao" class="mx-auto max-w-6xl px-6 py-16">
-    <div class="max-w-2xl">
-      <p class="font-mono text-xs uppercase tracking-wider text-tealBrand">Atuação em Curitiba &amp; remoto</p>
-      <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">Onde costumo destravar operações</h2>
-      <p class="mt-2 text-sm leading-relaxed text-muted">
-        Atendo pequenas e médias empresas em Curitiba e região com soluções sob medida, e também atuo em times de dados, automação ou backend.
+            <div class="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-white">Financeiro, RH &amp; Conciliação</span>
+                <span class="font-mono text-xs text-amber-400">Multi-CNPJ</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                Contas a pagar e receber, aprovação de orçamentos, importação OFX/CSV e trilha de auditoria.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-white">ETL, SQL &amp; Power BI</span>
+                <span class="font-mono text-xs text-sky-400">Python • DAX</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                Tratamento de planilhas, modelagem dimensional, capacidade/forecast e automação de rotinas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VITRINE VISUAL INTERATIVA -->
+  <section id="cases" class="mx-auto max-w-6xl px-6 py-20">
+    <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-accent">Projetos &amp; telas</p>
+        <h2 class="mt-1.5 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Como eles parecem na prática</h2>
+      </div>
+      <p class="max-w-md text-sm text-muted">
+        Alterne entre os projetos e as telas para inspecionar a interface, a organização dos dados e o foco operacional.
       </p>
     </div>
 
-    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-      <div class="rounded-xl border border-stone-200 bg-white p-6">
-        <span class="font-mono text-xs text-goldAccent">01 / Atendimento &amp; Loja</span>
-        <h3 class="mt-2 text-lg font-semibold text-ink">Controle local sem depender da internet</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">
-          Sistemas leves para recepção, filas de atendimento e telas internas rodando na rede local, com backup automático e acesso remoto seguro para manutenção.
-        </p>
-      </div>
+    <!-- Seletor de Projeto -->
+    <div role="tablist" aria-label="Projetos" class="mt-8 flex flex-wrap gap-2.5">
+      <button type="button" role="tab" aria-selected="true" data-project="analytics" class="project-pill rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-ink transition">
+        Operational Analytics Dashboard
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-project="fila" class="project-pill rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-ink transition">
+        Fila &amp; Atendimento em Tempo Real
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-project="financeiro" class="project-pill rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-ink transition">
+        Backoffice Financeiro &amp; RH
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-project="ponto" class="project-pill rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-ink transition">
+        Saúde do Ponto
+      </button>
+    </div>
 
-      <div class="rounded-xl border border-stone-200 bg-white p-6">
-        <span class="font-mono text-xs text-goldAccent">02 / Dinheiro &amp; Pessoas</span>
-        <h3 class="mt-2 text-lg font-semibold text-ink">Financeiro, conciliação e rotina de RH</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">
-          Organização de contas a pagar e receber, importação de extratos, regras de aprovação e registro de ocorrências sem misturar tudo em planilhas soltas.
-        </p>
-      </div>
+    <!-- Palco do Projeto Selecionado -->
+    <div id="project-stage" class="mt-6 rounded-2xl border border-stone-200/90 bg-white p-6 shadow-window sm:p-8">
+      <!-- Renderizado via JS -->
+    </div>
+  </section>
 
-      <div class="rounded-xl border border-stone-200 bg-white p-6">
-        <span class="font-mono text-xs text-goldAccent">03 / Dados &amp; Automação</span>
-        <h3 class="mt-2 text-lg font-semibold text-ink">Menos planilha manual, mais clareza</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">
-          Rotinas em Python, SQL, Power BI e Excel/VBA para padronizar dados, cruzar metas e realizados e gerar relatórios confiáveis no tempo certo.
-        </p>
+  <!-- ATUAÇÃO COMERCIAL (CURITIBA) E OPORTUNIDADES -->
+  <section id="curitiba" class="border-y border-stone-200/80 bg-white py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="font-mono text-xs uppercase tracking-widest text-warm">Curitiba &amp; Região • Remoto</p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink">
+            Onde o software resolve um gargalo de verdade
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            Muitas empresas perdem tempo e dinheiro com sistemas engessados, planilhas que ninguém confia ou rotinas que param quando a internet oscila. Meu trabalho é entregar algo direto, estável e fácil de usar.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-8">
+          <div class="rounded-2xl border border-stone-200 bg-alabaster p-6 shadow-card">
+            <span class="font-mono text-xs font-medium text-accent">01 • OPERAÇÃO LOCAL</span>
+            <h3 class="mt-2 text-lg font-bold text-ink">Filas, recepção e telas internas</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Aplicações leves rodando na rede local da empresa ou estabelecimento, com regras de atendimento, visão em tempo real e backup diário.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-stone-200 bg-alabaster p-6 shadow-card">
+            <span class="font-mono text-xs font-medium text-accent">02 • GESTÃO MULTIUNIDADE</span>
+            <h3 class="mt-2 text-lg font-bold text-ink">Financeiro, aprovações e RH</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Controle de contas, fluxo de caixa, conciliação bancária, rotinas de equipe e histórico de alterações para grupos com uma ou mais unidades.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-stone-200 bg-alabaster p-6 shadow-card">
+            <span class="font-mono text-xs font-medium text-accent">03 • DADOS &amp; BI</span>
+            <h3 class="mt-2 text-lg font-bold text-ink">ETL, indicadores e previsão</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Pipelines em Python e SQL com painéis em Power BI para acompanhar metas, capacidade, desvio de execução e funil comercial.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-stone-200 bg-alabaster p-6 shadow-card">
+            <span class="font-mono text-xs font-medium text-accent">04 • AUTOMAÇÃO DE ROTINA</span>
+            <h3 class="mt-2 text-lg font-bold text-ink">Menos digitação e conferência manual</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Rotinas em Python, Excel/VBA e relatórios automáticos para transformar processos repetitivos em passos rápidos e auditáveis.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- BASE PROFISSIONAL & STACK -->
-  <section id="historico" class="border-t border-stone-200 bg-white py-16">
-    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 lg:grid-cols-12">
+  <section id="experiencia" class="mx-auto max-w-6xl px-6 py-20">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
       <div class="lg:col-span-5">
-        <p class="font-mono text-xs uppercase tracking-wider text-muted">Bagagem prática</p>
-        <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink">Quem entende o processo antes do código</h2>
-        <p class="mt-3 text-sm leading-relaxed text-muted">
-          Passei por rotinas financeiras, administrativas, controladoria e acompanhamento de projetos em empresas como Bühler Group, Claretiano e IMatrix, com formação em Gestão Pública e graduação em Análise e Desenvolvimento de Sistemas.
+        <p class="font-mono text-xs uppercase tracking-widest text-accent">Trajetória &amp; abordagem</p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink">
+          Experiência de operação aplicada ao código
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-muted">
+          Antes de focar em desenvolvimento de sistemas, dados e automação, atuei por mais de uma década em rotinas administrativas, financeiras e de projetos — incluindo passagens por Bühler Group, Claretiano e IMatrix — além de formação em Gestão Pública e graduação em Análise e Desenvolvimento de Sistemas.
         </p>
         <p class="mt-3 text-sm leading-relaxed text-muted">
-          Isso muda a forma como desenho um sistema: em vez de criar telas bonitas que travam a operação, priorizo fluxo simples, dados consistentes e teste do que é crítico.
+          Na prática, isso significa pensar em consistência de dados, simplicidade de uso no balcão ou no financeiro, testes automatizados e manutenção tranquila.
         </p>
       </div>
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-        <div class="rounded-xl border border-stone-200 bg-surface p-5">
-          <h3 class="font-mono text-xs font-medium uppercase text-tealBrand">Sistemas &amp; Backend</h3>
-          <p class="mt-2 text-sm text-ink">Python 3.12, FastAPI, SQLAlchemy, Alembic, SQLite (WAL), Jinja2, HTMX, Tailwind CSS, pytest, ruff e mypy.</p>
+        <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-card">
+          <p class="font-mono text-xs font-medium text-ink">Backend &amp; Aplicações</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Python 3.12, FastAPI, SQLAlchemy, Alembic, Jinja2, HTMX, Tailwind CSS, pytest, ruff e mypy.
+          </p>
         </div>
-        <div class="rounded-xl border border-stone-200 bg-surface p-5">
-          <h3 class="font-mono text-xs font-medium uppercase text-tealBrand">Dados &amp; BI</h3>
-          <p class="mt-2 text-sm text-ink">SQL, PostgreSQL / Supabase, Power BI, Power Query, DAX e Excel com VBA.</p>
+
+        <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-card">
+          <p class="font-mono text-xs font-medium text-ink">Dados, BI &amp; Planilhas</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            SQL, PostgreSQL / Supabase, SQLite (WAL), Power BI, Power Query, DAX e Excel com VBA.
+          </p>
         </div>
-        <div class="rounded-xl border border-stone-200 bg-surface p-5">
-          <h3 class="font-mono text-xs font-medium uppercase text-tealBrand">ERPs &amp; Rotina Corporativa</h3>
-          <p class="mt-2 text-sm text-ink">Vivência em SAP e TOTVS / Protheus, conciliações, centros de custo, indicadores e fechamentos.</p>
+
+        <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-card">
+          <p class="font-mono text-xs font-medium text-ink">Ambientes &amp; ERPs</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Vivência em SAP e TOTVS / Protheus, conciliações, controle por centro de custo e indicadores.
+          </p>
         </div>
-        <div class="rounded-xl border border-stone-200 bg-surface p-5">
-          <h3 class="font-mono text-xs font-medium uppercase text-tealBrand">Infraestrutura Local</h3>
-          <p class="mt-2 text-sm text-ink">Git / GitHub, Linux, Nginx, scripts de rotina e acesso remoto via Tailscale e SSH.</p>
+
+        <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-card">
+          <p class="font-mono text-xs font-medium text-ink">Deploy &amp; Operação</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Git, GitHub, Linux, Nginx, scripts de backup/atualização e acesso remoto via Tailscale e SSH.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- CONTATO -->
-  <section id="contato" class="border-t border-stone-200 bg-darkSlate py-14 text-white">
+  <section id="contato" class="hero-glow border-t border-white/10 py-16 text-white">
     <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 md:flex-row md:items-center">
       <div>
-        <p class="font-mono text-xs uppercase tracking-wider text-tealLight">Contato direto</p>
-        <h2 class="mt-1 text-2xl font-bold">Tem um gargalo operacional ou uma vaga?</h2>
-        <p class="mt-1 text-sm text-stone-300">Curitiba – PR • Projetos sob medida na região ou atuação remota/híbrida.</p>
+        <p class="font-mono text-xs uppercase tracking-widest text-accentBright">Vamos conversar</p>
+        <h2 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
+          Projetos em Curitiba ou oportunidades em Dados, Automação e Sistemas
+        </h2>
+        <p class="mt-1.5 text-sm text-slate-300">
+          Resposta direta por e-mail ou pelo GitHub.
+        </p>
       </div>
 
       <div class="flex flex-wrap gap-3">
-        <a href="mailto:dev.almada@gmail.com" class="rounded-md bg-tealLight px-4 py-2.5 text-sm font-semibold text-stone-950 transition hover:bg-teal-300">
+        <a href="mailto:dev.almada@gmail.com" class="rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-500">
           dev.almada@gmail.com
         </a>
-        <a href="https://github.com/AlmadaJulio" target="_blank" rel="noopener noreferrer" class="rounded-md border border-stone-600 px-4 py-2.5 text-sm font-medium text-white transition hover:border-stone-400">
-          GitHub (@AlmadaJulio)
+        <a href="https://github.com/AlmadaJulio" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/20 bg-white/5 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10">
+          GitHub (@AlmadaJulio) ↗
         </a>
       </div>
     </div>
   </section>
 
-  <footer class="bg-darkSlate border-t border-stone-800 py-6 text-center font-mono text-xs text-stone-400">
-    Júlio Almada • julioalmada.dev
+  <footer class="bg-obsidian py-6 text-center font-mono text-xs text-slate-500">
+    Júlio Almada • Curitiba – PR • julioalmada.dev
   </footer>
 
-  <!-- MODAL PARA AMPLIAR IMAGEM -->
-  <div id="img-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-label="Visualização ampliada">
-    <div class="relative max-h-[90vh] max-w-5xl overflow-auto rounded-xl border border-stone-700 bg-stone-900 p-4 text-white">
-      <div class="mb-3 flex items-center justify-between gap-4">
-        <span id="modal-caption" class="font-mono text-xs text-stone-300"></span>
-        <button id="modal-close" type="button" class="rounded bg-stone-800 px-3 py-1 font-mono text-xs text-white hover:bg-stone-700">
+  <!-- MODAL DE ZOOM -->
+  <div id="zoom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+    <div class="max-h-[92vh] w-full max-w-5xl overflow-auto rounded-2xl border border-white/15 bg-obsidianCard p-4 text-white shadow-2xl sm:p-5">
+      <div class="mb-3 flex items-center justify-between gap-4 border-b border-white/10 pb-3">
+        <span id="zoom-caption" class="font-mono text-xs text-slate-300"></span>
+        <button id="zoom-close" type="button" class="rounded-lg bg-white/10 px-3 py-1.5 font-mono text-xs text-white transition hover:bg-white/20">
           Fechar [ESC]
         </button>
       </div>
-      <img id="modal-img" src="" alt="" class="max-h-[78vh] w-auto rounded object-contain mx-auto" />
+      <img id="zoom-img" src="" alt="" class="mx-auto max-h-[76vh] w-auto rounded-lg object-contain" />
     </div>
   </div>
 
   <script>
-    const CASES = {
+    const DATA = {
       analytics: {
-        badge: "ETL em Python • PostgreSQL • Power BI",
-        repoUrl: "https://github.com/AlmadaJulio/operational-analytics-dashboard",
-        repoLabel: "Ver repositório no GitHub ↗",
+        tag: "BI • ETL • SQL",
+        status: "Repositório público",
+        repo: "https://github.com/AlmadaJulio/operational-analytics-dashboard",
+        repoText: "Abrir repositório ↗",
         title: "Operational Analytics Dashboard",
-        summary: "Pipeline de tratamento de dados em Python e SQL com modelo dimensional e painéis no Power BI para acompanhar projetos, carga de equipe, previsão (forecast) e funil comercial.",
-        points: [
-          "Limpeza de planilhas brutas, geração de calendário e agregação de horas orçadas vs. realizadas por projeto e responsável.",
-          "Scripts de carga para banco com tratamento de variáveis de ambiente e duplicidades.",
-          "Páginas dedicadas a visão executiva, pipeline comercial, recursos, capacidade e modelo semântico."
+        desc: "Fluxo de tratamento de dados em Python e SQL com modelo dimensional e painéis em Power BI para acompanhar projetos, utilização da equipe, capacidade/forecast e pipeline comercial.",
+        highlights: [
+          "Limpeza de planilhas, criação de calendário e agregação de horas orçadas vs. realizadas por projeto, BU e PM.",
+          "Scripts de carga em banco com controle de variáveis de ambiente e prevenção de duplicidades.",
+          "Visões dedicadas a executivo, pipeline comercial, análise de projetos, recursos, capacidade e modelo semântico."
         ],
-        shots: [
+        screens: [
           {
             label: "Visão Executiva",
             src: "assets/dash-visao-executiva.png",
@@ -278,173 +364,229 @@
         ]
       },
       fila: {
-        badge: "Em produção • Curitiba • Offline-First",
-        repoUrl: "https://github.com/AlmadaJulio",
-        repoLabel: "Perfil no GitHub ↗",
-        title: "Gestão de Fila e Atendimento em Tempo Real",
-        summary: "Sistema web rodando em rede local para operação de beleza e estética em shopping em Curitiba, com acesso por PIN, painel da recepção, TV de chamadas e rotina de backup diário.",
-        points: [
-          "Pensado para continuar operando na rede local sem depender de internet externa para chamar atendimentos.",
-          "Regras automáticas de prioridade matinal, desempate e retorno de pausa validadas com 192 testes automatizados no pytest.",
-          "Manutenção remota via Tailscale e SSH com scripts práticos de atualização e cópia de segurança."
+        tag: "Offline-First • Rede Local",
+        status: "Em produção",
+        repo: "https://github.com/AlmadaJulio",
+        repoText: "GitHub ↗",
+        title: "Gestão de Fila & Atendimento em Tempo Real",
+        desc: "Sistema web operando em rede local para recepção, profissionais e painel de chamada em TV, com regras automáticas de prioridade, backup diário e acesso remoto seguro.",
+        highlights: [
+          "Continua funcionando na rede local sem depender de internet externa para organizar e chamar atendimentos.",
+          "Regras de cota prioritária, desempate e controle de status cobertas por suíte de testes automatizados (pytest).",
+          "Operação com login por PIN para profissionais, painel de recepção, relatório diário e acesso remoto via Tailscale."
         ],
-        previewFallback: {
-          tag: "Rede Local • LAN + TV",
-          heading: "Fluxo de recepção e chamada sem travar",
-          detail: "Salve um print da tela da recepção ou da TV em assets/fila-painel.png para exibir aqui."
+        screens: [
+          {
+            label: "Painel TV",
+            src: "assets/fila-tv.png",
+            caption: "Fila & Atendimento — Painel de Chamada (versão anonimizada)"
+          },
+          {
+            label: "Recepção",
+            src: "assets/fila-recepcao.png",
+            caption: "Fila & Atendimento — Painel da Recepção (versão anonimizada)"
+          }
+        ],
+        placeholder: {
+          kicker: "Fila em rede local (LAN + TV)",
+          title: "Telas anonimizadas prontas para entrar em assets/",
+          body: "Salve os prints limpos em assets/fila-tv.png e assets/fila-recepcao.png para exibi-los aqui com ampliação."
         }
       },
       financeiro: {
-        badge: "Em desenvolvimento • Multi-CNPJ",
-        repoUrl: "https://github.com/AlmadaJulio",
-        repoLabel: "Perfil no GitHub ↗",
+        tag: "Multi-CNPJ • Auditoria",
+        status: "Em evolução",
+        repo: "https://github.com/AlmadaJulio",
+        repoText: "GitHub ↗",
         title: "Backoffice Financeiro & RH",
-        summary: "Sistema para controlar contas a pagar e receber, fluxo de caixa, aprovação de orçamentos, conciliação bancária (OFX/CSV), rotinas de RH e registro de auditoria em várias unidades.",
-        points: [
-          "Valores monetários tratados em centavos (int) para evitar imprecisão de ponto flutuante em cálculos e saldos.",
-          "Controle de perfis e registro de ações relevantes para dar rastreabilidade ao que foi alterado ou aprovado.",
-          "Base em Python, FastAPI, SQLite em modo WAL e interface leve com Jinja2 e Tailwind CSS."
+        desc: "Plataforma para gerenciar contas a pagar e receber, fluxo de caixa, fluxo de aprovação de orçamentos, conciliação bancária (OFX/CSV), rotinas de equipe e auditoria.",
+        highlights: [
+          "Valores monetários tratados em centavos (int) para precisão contábil em lançamentos, saldos e projeções.",
+          "Fluxo de solicitação e aprovação de orçamentos separado do saldo efetivado até a conversão em conta.",
+          "Conciliação bancária com extrato OFX/CSV ou lançamento manual, além de histórico de auditoria e backups."
         ],
-        previewFallback: {
-          tag: "Contas • Conciliação • RH",
-          heading: "Visão financeira e de equipe no mesmo lugar",
-          detail: "Quando fizer a captura limpa da tela do sistema, salve em assets/financeiro-painel.png e ligue aqui."
+        screens: [
+          {
+            label: "Painel do Dia",
+            src: "assets/financeiro-painel.png",
+            caption: "Backoffice Financeiro — Painel do Dia (versão anonimizada)"
+          },
+          {
+            label: "Inteligência de Caixa",
+            src: "assets/financeiro-caixa.png",
+            caption: "Backoffice Financeiro — Panorama & Caixa (versão anonimizada)"
+          }
+        ],
+        placeholder: {
+          kicker: "Financeiro, conciliação & auditoria",
+          title: "Capturas anonimizadas prontas para assets/",
+          body: "Salve os prints sem dados reais em assets/financeiro-painel.png e assets/financeiro-caixa.png para ativar o preview."
         }
       },
       ponto: {
-        badge: "Automação de rotina • Excel VBA & PDF",
-        repoUrl: "https://github.com/AlmadaJulio",
-        repoLabel: "Perfil no GitHub ↗",
+        tag: "Automação • Excel VBA • PDF",
+        status: "Case documentado",
+        repo: "https://github.com/AlmadaJulio",
+        repoText: "GitHub ↗",
         title: "Saúde do Ponto",
-        summary: "Rotina automatizada para tratar marcações de ponto, identificar inconsistências de jornada, acompanhar indicadores de fechamento e gerar relatórios em PDF.",
-        points: [
-          "Substitui conferência manual linha a linha por regras de validação e telas de conciliação.",
-          "Gera espelhos e relatórios prontos para conferência e assinatura com menos tempo de fechamento."
+        desc: "Automação para importar marcações, conciliar divergências de jornada, acompanhar indicadores do fechamento e gerar relatórios em PDF.",
+        highlights: [
+          "Reduz o tempo de conferência manual no fechamento de ponto por meio de regras e interface de conciliação.",
+          "Consolida indicadores de jornada e gera documentos em PDF prontos para conferência."
         ],
-        previewFallback: {
-          tag: "VBA • Conciliação • PDF",
-          heading: "Fechamento de jornada com menos retrabalho",
-          detail: "Automação voltada a reduzir tempo gasto conferindo marcações e montando relatórios."
+        screens: [],
+        placeholder: {
+          kicker: "Automação de fechamento & relatórios",
+          title: "Ingestão, conciliação e PDF automatizado",
+          body: "Focado em eliminar trabalho repetitivo de planilha no fechamento de jornada e emissão de espelhos."
         }
       }
     };
 
-    let activeCaseKey = "analytics";
-    let activeShotIndex = 0;
+    let currentProject = "analytics";
+    let currentScreen = 0;
 
-    const panelEl = document.getElementById("case-panel");
-    const modalEl = document.getElementById("img-modal");
-    const modalImg = document.getElementById("modal-img");
-    const modalCaption = document.getElementById("modal-caption");
-    const modalClose = document.getElementById("modal-close");
+    const stage = document.getElementById("project-stage");
+    const modal = document.getElementById("zoom-modal");
+    const modalImg = document.getElementById("zoom-img");
+    const modalCaption = document.getElementById("zoom-caption");
+    const modalClose = document.getElementById("zoom-close");
 
-    function openModal(src, caption) {
+    function openZoom(src, caption) {
       modalImg.src = src;
       modalImg.alt = caption;
       modalCaption.textContent = caption;
-      modalEl.classList.remove("hidden");
-      modalEl.classList.add("flex");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
     }
 
-    function closeModal() {
-      modalEl.classList.add("hidden");
-      modalEl.classList.remove("flex");
+    function closeZoom() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
       modalImg.src = "";
     }
 
-    modalClose.addEventListener("click", closeModal);
-    modalEl.addEventListener("click", (e) => {
-      if (e.target === modalEl) closeModal();
+    modalClose.addEventListener("click", closeZoom);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeZoom();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modalEl.classList.contains("hidden")) closeModal();
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) closeZoom();
     });
 
-    function renderCase() {
-      const item = CASES[activeCaseKey];
-      const hasShots = Array.isArray(item.shots) && item.shots.length > 0;
-      const currentShot = hasShots ? item.shots[activeShotIndex] || item.shots[0] : null;
+    function renderStage() {
+      const p = DATA[currentProject];
+      const screens = p.screens || [];
+      const activeScreenObj = screens[currentScreen] || screens[0] || null;
 
-      const shotsHtml = hasShots ? `
+      const screenTabs = screens.length > 0 ? `
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Telas do projeto">
-            ${item.shots.map((s, idx) => `
-              <button type="button" role="tab" aria-selected="${idx === activeShotIndex}" data-shot-idx="${idx}" class="shot-pill rounded border border-stone-300 bg-white px-2.5 py-1 font-mono text-[11px] text-ink transition">
+            ${screens.map((s, idx) => `
+              <button type="button" role="tab" aria-selected="${idx === currentScreen}" data-screen="${idx}" class="screen-btn rounded-lg border border-stone-300 bg-alabaster px-3 py-1.5 font-mono text-xs text-ink transition">
                 ${s.label}
               </button>
             `).join("")}
           </div>
           <span class="font-mono text-[11px] text-muted">Clique para ampliar</span>
         </div>
-        <button type="button" id="open-current-shot" class="group block w-full overflow-hidden rounded-lg border border-stone-200 bg-white text-left">
-          <img src="${currentShot.src}" alt="${currentShot.caption}" class="h-64 w-full object-cover object-top transition duration-300 group-hover:scale-[1.01] sm:h-80" />
-        </button>
-      ` : `
-        <div class="flex h-64 flex-col justify-between rounded-lg border border-dashed border-stone-300 bg-white p-6 sm:h-80">
-          <div class="flex items-center justify-between">
-            <span class="rounded bg-stone-100 px-2.5 py-1 font-mono text-[11px] text-ink">${item.previewFallback.tag}</span>
-            <span class="font-mono text-[11px] text-muted">Pronto para print da tela</span>
-          </div>
-          <div>
-            <p class="text-lg font-semibold text-ink">${item.previewFallback.heading}</p>
-            <p class="mt-2 max-w-md text-sm leading-relaxed text-muted">${item.previewFallback.detail}</p>
-          </div>
-          <p class="font-mono text-[11px] text-tealBrand">Arquitetura e regras reais documentadas ao lado →</p>
-        </div>
-      `;
+      ` : "";
 
-      panelEl.innerHTML = `
+      const mediaBox = activeScreenObj ? `
+        <div class="overflow-hidden rounded-xl border border-stone-200 bg-slate-950 shadow-card">
+          <div class="flex items-center justify-between border-b border-white/10 bg-slate-900 px-4 py-2.5">
+            <div class="flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-rose-400/70"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-amber-300/70"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/70"></span>
+            </div>
+            <span class="font-mono text-[11px] text-slate-400">${activeScreenObj.label}</span>
+          </div>
+          <button type="button" id="zoom-trigger" class="group relative block w-full text-left">
+            <img
+              src="${activeScreenObj.src}"
+              alt="${activeScreenObj.caption}"
+              onerror="this.closest('.overflow-hidden').outerHTML = renderFallbackHtml(DATA['${currentProject}'].placeholder);"
+              class="h-64 w-full object-cover object-top transition duration-300 group-hover:scale-[1.015] sm:h-80"
+            />
+          </button>
+        </div>
+      ` : renderFallbackHtml(p.placeholder);
+
+      stage.innerHTML = `
         <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div class="lg:col-span-7">
-            ${shotsHtml}
+            ${screenTabs}
+            ${mediaBox}
           </div>
-          <div class="flex flex-col justify-between lg:col-span-5">
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-mono text-xs text-tealBrand">${item.badge}</span>
-                <a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-muted hover:text-ink">${item.repoLabel}</a>
+
+          <div class="lg:col-span-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="rounded-md bg-teal-50 px-2.5 py-1 font-mono text-xs font-medium text-accent">${p.tag}</span>
+                <span class="font-mono text-xs text-muted">${p.status}</span>
               </div>
-              <h3 class="mt-2 text-xl font-bold text-ink">${item.title}</h3>
-              <p class="mt-3 text-sm leading-relaxed text-muted">${item.summary}</p>
-              <ul class="mt-4 space-y-2.5 border-t border-stone-200 pt-4 text-sm text-ink">
-                ${item.points.map((pt) => `
-                  <li class="flex gap-2.5">
-                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-tealBrand"></span>
-                    <span class="text-muted">${pt}</span>
-                  </li>
-                `).join("")}
-              </ul>
+              <a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-medium text-ink underline decoration-stone-300 underline-offset-4 hover:decoration-accent">
+                ${p.repoText}
+              </a>
             </div>
+
+            <h3 class="mt-3 text-2xl font-bold tracking-tight text-ink">${p.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted">${p.desc}</p>
+
+            <ul class="mt-5 space-y-3 border-t border-stone-200 pt-5 text-sm leading-relaxed text-muted">
+              ${p.highlights.map((h) => `
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+                  <span>${h}</span>
+                </li>
+              `).join("")}
+            </ul>
           </div>
         </div>
       `;
 
-      if (hasShots) {
-        panelEl.querySelectorAll("[data-shot-idx]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            activeShotIndex = Number(btn.getAttribute("data-shot-idx"));
-            renderCase();
-          });
+      stage.querySelectorAll("[data-screen]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentScreen = Number(btn.getAttribute("data-screen"));
+          renderStage();
         });
-        const shotBtn = document.getElementById("open-current-shot");
-        if (shotBtn) {
-          shotBtn.addEventListener("click", () => openModal(currentShot.src, currentShot.caption));
-        }
+      });
+
+      const zoomBtn = document.getElementById("zoom-trigger");
+      if (zoomBtn && activeScreenObj) {
+        zoomBtn.addEventListener("click", () => openZoom(activeScreenObj.src, activeScreenObj.caption));
       }
     }
 
-    document.querySelectorAll("[data-case-tab]").forEach((tab) => {
+    function renderFallbackHtml(ph) {
+      return `
+        <div class="flex h-64 flex-col justify-between rounded-xl border border-dashed border-stone-300 bg-alabaster p-6 sm:h-80">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-md bg-white px-2.5 py-1 font-mono text-xs text-ink shadow-2xs">${ph.kicker}</span>
+            <span class="font-mono text-[11px] text-muted">Visual em preparo</span>
+          </div>
+          <div>
+            <p class="text-lg font-bold text-ink">${ph.title}</p>
+            <p class="mt-2 max-w-md text-sm leading-relaxed text-muted">${ph.body}</p>
+          </div>
+          <p class="font-mono text-xs text-accent">Detalhes de arquitetura e uso disponíveis ao lado →</p>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll("[data-project]").forEach((tab) => {
       tab.addEventListener("click", () => {
-        activeCaseKey = tab.getAttribute("data-case-tab");
-        activeShotIndex = 0;
-        document.querySelectorAll("[data-case-tab]").forEach((t) => {
+        currentProject = tab.getAttribute("data-project");
+        currentScreen = 0;
+        document.querySelectorAll("[data-project]").forEach((t) => {
           t.setAttribute("aria-selected", t === tab ? "true" : "false");
         });
-        renderCase();
+        renderStage();
       });
     });
 
-    renderCase();
+    renderStage();
   </script>
 </body>
 </html>
