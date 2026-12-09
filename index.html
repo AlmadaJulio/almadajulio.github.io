@@ -62,31 +62,30 @@
   <!-- HERO ESCURO COM RESPIRO E DESTAQUE -->
   <div class="hero-glow text-white">
     <header class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-      <!-- Dentro do <header> em julioalmada.dev -->
-<a href="#" class="group flex items-center gap-3.5 text-white">
-  <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.05] text-white transition group-hover:border-teal-400/40">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="h-6 w-6" fill="none" aria-hidden="true">
-      <path
-        d="M32 8C34.6 8 37 9.6 38.1 12L54.2 49.5C55 51.4 53.6 53.5 51.5 53.5H45.6C44.1 53.5 42.8 52.6 42.2 51.2L39.2 43.5H24.8L21.8 51.2C21.2 52.6 19.9 53.5 18.4 53.5H12.5C10.4 53.5 9 51.4 9.8 49.5L25.9 12C27 9.6 29.4 8 32 8Z"
-        stroke="currentColor"
-        stroke-width="3.2"
-        stroke-linejoin="round"
-      />
-      <path
-        d="M27.3 36.2H36.7L32 23.2L27.3 36.2Z"
-        stroke="currentColor"
-        stroke-width="2.8"
-        stroke-linejoin="round"
-      />
-      <line x1="36.7" y1="36.2" x2="42.5" y2="36.2" stroke="#2DD4BF" stroke-width="2.8" stroke-linecap="round" />
-      <circle cx="45.2" cy="36.2" r="3.2" fill="#2DD4BF" />
-    </svg>
-  </span>
-  <div class="leading-snug">
-    <span class="block text-[15px] font-medium tracking-tight text-slate-100">Júlio Almada</span>
-    <span class="block font-mono text-[11px] text-slate-400">julioalmada.dev • Curitiba</span>
-  </div>
-</a>
+      <a href="#" class="group flex items-center gap-3.5 text-white">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.05] text-white transition group-hover:border-teal-400/40">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="h-6 w-6" fill="none" aria-hidden="true">
+            <path
+              d="M32 8C34.6 8 37 9.6 38.1 12L54.2 49.5C55 51.4 53.6 53.5 51.5 53.5H45.6C44.1 53.5 42.8 52.6 42.2 51.2L39.2 43.5H24.8L21.8 51.2C21.2 52.6 19.9 53.5 18.4 53.5H12.5C10.4 53.5 9 51.4 9.8 49.5L25.9 12C27 9.6 29.4 8 32 8Z"
+              stroke="currentColor"
+              stroke-width="3.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M27.3 36.2H36.7L32 23.2L27.3 36.2Z"
+              stroke="currentColor"
+              stroke-width="2.8"
+              stroke-linejoin="round"
+            />
+            <line x1="36.7" y1="36.2" x2="42.5" y2="36.2" stroke="#2DD4BF" stroke-width="2.8" stroke-linecap="round" />
+            <circle cx="45.2" cy="36.2" r="3.2" fill="#2DD4BF" />
+          </svg>
+        </span>
+        <div class="leading-snug">
+          <span class="block text-[15px] font-medium tracking-tight text-slate-100">Júlio Almada</span>
+          <span class="block font-mono text-[11px] text-slate-400">julioalmada.dev • Curitiba</span>
+        </div>
+      </a>
 
       <nav class="hidden items-center gap-8 text-sm text-slate-300 md:flex">
         <a href="#cases" class="transition hover:text-white">Projetos</a>
@@ -182,23 +181,20 @@
         <h2 class="mt-1.5 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Como eles parecem na prática</h2>
       </div>
       <p class="max-w-md text-sm text-muted">
-        Alterne entre os projetos e as telas para inspecionar a interface, a organização dos dados e o foco operacional.
+        Alterne entre os projetos e use as setas ou arraste para percorrer as telas diretamente no card.
       </p>
     </div>
 
-    <!-- Seletor de Projeto -->
+    <!-- Seletor de Projeto (Fila em 1º, Financeiro em 2º, Analytics em 3º) -->
     <div role="tablist" aria-label="Projetos" class="mt-8 flex flex-wrap gap-2.5">
-      <button type="button" role="tab" aria-selected="true" data-project="analytics" class="project-pill rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-ink transition">
-        Operational Analytics Dashboard
-      </button>
-      <button type="button" role="tab" aria-selected="false" data-project="fila" class="project-pill rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-ink transition">
+      <button type="button" role="tab" aria-selected="true" data-project="fila" class="project-pill rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-ink transition">
         Fila &amp; Atendimento em Tempo Real
       </button>
       <button type="button" role="tab" aria-selected="false" data-project="financeiro" class="project-pill rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-ink transition">
         Backoffice Financeiro &amp; RH
       </button>
-      <button type="button" role="tab" aria-selected="false" data-project="ponto" class="project-pill rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-ink transition">
-        Saúde do Ponto
+      <button type="button" role="tab" aria-selected="false" data-project="analytics" class="project-pill rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-ink transition">
+        Operational Analytics Dashboard
       </button>
     </div>
 
@@ -335,21 +331,78 @@
     Júlio Almada • Curitiba – PR • julioalmada.dev
   </footer>
 
-  <!-- MODAL DE ZOOM -->
-  <div id="zoom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
-    <div class="max-h-[92vh] w-full max-w-5xl overflow-auto rounded-2xl border border-white/15 bg-obsidianCard p-4 text-white shadow-2xl sm:p-5">
-      <div class="mb-3 flex items-center justify-between gap-4 border-b border-white/10 pb-3">
-        <span id="zoom-caption" class="font-mono text-xs text-slate-300"></span>
-        <button id="zoom-close" type="button" class="rounded-lg bg-white/10 px-3 py-1.5 font-mono text-xs text-white transition hover:bg-white/20">
-          Fechar [ESC]
-        </button>
-      </div>
-      <img id="zoom-img" src="" alt="" class="mx-auto max-h-[76vh] w-auto rounded-lg object-contain" />
-    </div>
-  </div>
-
   <script>
     const DATA = {
+      fila: {
+        tag: "Offline-First • Rede Local",
+        status: "Em produção",
+        repo: "https://github.com/AlmadaJulio",
+        repoText: "GitHub ↗",
+        title: "Gestão de Fila & Atendimento em Tempo Real",
+        desc: "Sistema web operando em rede local para recepção, profissionais e painel de chamada em TV, com regras automáticas de prioridade, backup diário e acesso remoto seguro.",
+        highlights: [
+          "Continua funcionando na rede local sem depender de internet externa para organizar e chamar atendimentos.",
+          "Regras de cota prioritária, desempate e controle de status cobertas por suíte de testes automatizados (pytest).",
+          "Operação com login por PIN para profissionais, painel de recepção, relatório diário e acesso remoto via Tailscale."
+        ],
+        screens: [
+          {
+            label: "Painel TV",
+            src: "assets/fila-tv.png",
+            caption: "Painel TV — Fila da vez, profissionais em atendimento e pausa (versão anonimizada)"
+          },
+          {
+            label: "Recepção",
+            src: "assets/fila-recepcao.png",
+            caption: "Recepção — Chamar próxima, passar a vez, pausa e concluir (versão anonimizada)"
+          },
+          {
+            label: "Relatório Diário",
+            src: "assets/fila-relatorio.png",
+            caption: "Relatório Diário — Total de serviços e pedidos de cliente (versão anonimizada)"
+          },
+          {
+            label: "Login PIN",
+            src: "assets/fila-login.png",
+            caption: "Login do Profissional — Acesso rápido por PIN numérico (versão anonimizada)"
+          }
+        ],
+        placeholder: {
+          kicker: "Fila em rede local (LAN + TV)",
+          title: "Telas anonimizadas prontas para entrar em assets/",
+          body: "Salve os prints em assets/fila-tv.png, assets/fila-recepcao.png, assets/fila-relatorio.png e assets/fila-login.png."
+        }
+      },
+      financeiro: {
+        tag: "Multi-CNPJ • Auditoria",
+        status: "Módulo financeiro pronto",
+        repo: "https://github.com/AlmadaJulio",
+        repoText: "GitHub ↗",
+        title: "Backoffice Financeiro & RH",
+        desc: "Plataforma para gerenciar contas a pagar e receber, fluxo de caixa, fluxo de aprovação de orçamentos, conciliação bancária (OFX/CSV), rotinas de equipe e auditoria.",
+        highlights: [
+          "Valores monetários tratados em centavos (int) para precisão contábil em lançamentos, saldos e projeções.",
+          "Fluxo de solicitação e aprovação de orçamentos separado do saldo efetivado até a conversão em conta.",
+          "Conciliação bancária com extrato OFX/CSV ou lançamento manual, além de histórico de auditoria e backups."
+        ],
+        screens: [
+          {
+            label: "Painel do Dia",
+            src: "assets/financeiro-painel.png",
+            caption: "Backoffice Financeiro — Painel do Dia (versão anonimizada)"
+          },
+          {
+            label: "Inteligência de Caixa",
+            src: "assets/financeiro-caixa.png",
+            caption: "Backoffice Financeiro — Panorama & Caixa (versão anonimizada)"
+          }
+        ],
+        placeholder: {
+          kicker: "Financeiro, conciliação & auditoria",
+          title: "Capturas anonimizadas prontas para assets/",
+          body: "Salve os prints sem dados reais em assets/financeiro-painel.png e assets/financeiro-caixa.png para ativar o preview."
+        }
+      },
       analytics: {
         tag: "BI • ETL • SQL",
         status: "Repositório público",
@@ -378,125 +431,35 @@
             src: "assets/dash-capacidade.png",
             caption: "Operational Analytics Dashboard — Capacidade & Forecast"
           }
-        ]
-      },
-      fila: {
-        tag: "Offline-First • Rede Local",
-        status: "Em produção",
-        repo: "https://github.com/AlmadaJulio",
-        repoText: "GitHub ↗",
-        title: "Gestão de Fila & Atendimento em Tempo Real",
-        desc: "Sistema web operando em rede local para recepção, profissionais e painel de chamada em TV, com regras automáticas de prioridade, backup diário e acesso remoto seguro.",
-        highlights: [
-          "Continua funcionando na rede local sem depender de internet externa para organizar e chamar atendimentos.",
-          "Regras de cota prioritária, desempate e controle de status cobertas por suíte de testes automatizados (pytest).",
-          "Operação com login por PIN para profissionais, painel de recepção, relatório diário e acesso remoto via Tailscale."
-        ],
-        screens: [
-          {
-            label: "Painel TV",
-            src: "assets/fila-tv.png",
-            caption: "Fila & Atendimento — Painel de Chamada (versão anonimizada)"
-          },
-          {
-            label: "Recepção",
-            src: "assets/fila-recepcao.png",
-            caption: "Fila & Atendimento — Painel da Recepção (versão anonimizada)"
-          }
         ],
         placeholder: {
-          kicker: "Fila em rede local (LAN + TV)",
-          title: "Telas anonimizadas prontas para entrar em assets/",
-          body: "Salve os prints limpos em assets/fila-tv.png e assets/fila-recepcao.png para exibi-los aqui com ampliação."
-        }
-      },
-      financeiro: {
-        tag: "Multi-CNPJ • Auditoria",
-        status: "Em evolução",
-        repo: "https://github.com/AlmadaJulio",
-        repoText: "GitHub ↗",
-        title: "Backoffice Financeiro & RH",
-        desc: "Plataforma para gerenciar contas a pagar e receber, fluxo de caixa, fluxo de aprovação de orçamentos, conciliação bancária (OFX/CSV), rotinas de equipe e auditoria.",
-        highlights: [
-          "Valores monetários tratados em centavos (int) para precisão contábil em lançamentos, saldos e projeções.",
-          "Fluxo de solicitação e aprovação de orçamentos separado do saldo efetivado até a conversão em conta.",
-          "Conciliação bancária com extrato OFX/CSV ou lançamento manual, além de histórico de auditoria e backups."
-        ],
-        screens: [
-          {
-            label: "Painel do Dia",
-            src: "assets/financeiro-painel.png",
-            caption: "Backoffice Financeiro — Painel do Dia (versão anonimizada)"
-          },
-          {
-            label: "Inteligência de Caixa",
-            src: "assets/financeiro-caixa.png",
-            caption: "Backoffice Financeiro — Panorama & Caixa (versão anonimizada)"
-          }
-        ],
-        placeholder: {
-          kicker: "Financeiro, conciliação & auditoria",
-          title: "Capturas anonimizadas prontas para assets/",
-          body: "Salve os prints sem dados reais em assets/financeiro-painel.png e assets/financeiro-caixa.png para ativar o preview."
-        }
-      },
-      ponto: {
-        tag: "Automação • Excel VBA • PDF",
-        status: "Case documentado",
-        repo: "https://github.com/AlmadaJulio",
-        repoText: "GitHub ↗",
-        title: "Saúde do Ponto",
-        desc: "Automação para importar marcações, conciliar divergências de jornada, acompanhar indicadores do fechamento e gerar relatórios em PDF.",
-        highlights: [
-          "Reduz o tempo de conferência manual no fechamento de ponto por meio de regras e interface de conciliação.",
-          "Consolida indicadores de jornada e gera documentos em PDF prontos para conferência."
-        ],
-        screens: [],
-        placeholder: {
-          kicker: "Automação de fechamento & relatórios",
-          title: "Ingestão, conciliação e PDF automatizado",
-          body: "Focado em eliminar trabalho repetitivo de planilha no fechamento de jornada e emissão de espelhos."
+          kicker: "BI, ETL & Modelagem",
+          title: "Painéis e pipelines de dados",
+          body: "Consolidação de indicadores de projetos, capacidade da equipe e funil comercial."
         }
       }
     };
 
-    let currentProject = "analytics";
+    let currentProject = "fila";
     let currentScreen = 0;
+    let dragStartX = null;
 
     const stage = document.getElementById("project-stage");
-    const modal = document.getElementById("zoom-modal");
-    const modalImg = document.getElementById("zoom-img");
-    const modalCaption = document.getElementById("zoom-caption");
-    const modalClose = document.getElementById("zoom-close");
-
-    function openZoom(src, caption) {
-      modalImg.src = src;
-      modalImg.alt = caption;
-      modalCaption.textContent = caption;
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeZoom() {
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      modalImg.src = "";
-    }
-
-    modalClose.addEventListener("click", closeZoom);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeZoom();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modal.classList.contains("hidden")) closeZoom();
-    });
 
     function renderStage() {
       const p = DATA[currentProject];
       const screens = p.screens || [];
-      const activeScreenObj = screens[currentScreen] || screens[0] || null;
+      const total = screens.length;
 
-      const screenTabs = screens.length > 0 ? `
+      if (total > 0) {
+        currentScreen = ((currentScreen % total) + total) % total;
+      } else {
+        currentScreen = 0;
+      }
+
+      const activeScreenObj = total > 0 ? screens[currentScreen] : null;
+
+      const screenTabs = total > 0 ? `
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Telas do projeto">
             ${screens.map((s, idx) => `
@@ -505,7 +468,7 @@
               </button>
             `).join("")}
           </div>
-          <span class="font-mono text-[11px] text-muted">Clique para ampliar</span>
+          <span class="font-mono text-xs text-muted tabular-nums">${currentScreen + 1} / ${total}</span>
         </div>
       ` : "";
 
@@ -519,14 +482,35 @@
             </div>
             <span class="font-mono text-[11px] text-slate-400">${activeScreenObj.label}</span>
           </div>
-          <button type="button" id="zoom-trigger" class="group relative block w-full text-left">
+
+          <div data-carousel-viewport class="relative select-none overflow-hidden" style="touch-action: pan-y;">
             <img
               src="${activeScreenObj.src}"
               alt="${activeScreenObj.caption}"
               onerror="this.closest('.overflow-hidden').outerHTML = renderFallbackHtml(DATA['${currentProject}'].placeholder);"
-              class="h-64 w-full object-cover object-top transition duration-300 group-hover:scale-[1.015] sm:h-80"
+              class="pointer-events-none block h-64 w-full object-cover object-top sm:h-80"
             />
-          </button>
+
+            ${total > 1 ? `
+              <button type="button" data-carousel-prev aria-label="Tela anterior" class="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-slate-950/75 text-xl leading-none text-white transition hover:bg-slate-950/95">
+                &#8249;
+              </button>
+              <button type="button" data-carousel-next aria-label="Próxima tela" class="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-slate-950/75 text-xl leading-none text-white transition hover:bg-slate-950/95">
+                &#8250;
+              </button>
+            ` : ""}
+          </div>
+
+          <div class="flex items-center justify-between gap-3 border-t border-white/10 bg-slate-900/95 px-4 py-2.5 text-xs text-slate-300">
+            <span class="truncate">${activeScreenObj.caption}</span>
+            ${total > 1 ? `
+              <div class="flex shrink-0 items-center gap-1.5">
+                ${screens.map((_, idx) => `
+                  <button type="button" data-dot="${idx}" aria-label="Ir para tela ${idx + 1}" class="h-2 rounded-full transition-all ${idx === currentScreen ? "w-5 bg-accentBright" : "w-2 bg-slate-600 hover:bg-slate-400"}"></button>
+                `).join("")}
+              </div>
+            ` : ""}
+          </div>
         </div>
       ` : renderFallbackHtml(p.placeholder);
 
@@ -570,10 +554,36 @@
         });
       });
 
-      const zoomBtn = document.getElementById("zoom-trigger");
-      if (zoomBtn && activeScreenObj) {
-        zoomBtn.addEventListener("click", () => openZoom(activeScreenObj.src, activeScreenObj.caption));
-      }
+      stage.querySelector("[data-carousel-prev]")?.addEventListener("click", () => {
+        currentScreen -= 1;
+        renderStage();
+      });
+
+      stage.querySelector("[data-carousel-next]")?.addEventListener("click", () => {
+        currentScreen += 1;
+        renderStage();
+      });
+
+      stage.querySelectorAll("[data-dot]").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          currentScreen = Number(dot.getAttribute("data-dot"));
+          renderStage();
+        });
+      });
+
+      const viewport = stage.querySelector("[data-carousel-viewport]");
+      viewport?.addEventListener("pointerdown", (e) => {
+        dragStartX = e.clientX;
+      });
+      viewport?.addEventListener("pointerup", (e) => {
+        if (dragStartX === null) return;
+        const diff = e.clientX - dragStartX;
+        dragStartX = null;
+        if (Math.abs(diff) > 40 && total > 1) {
+          currentScreen += diff < 0 ? 1 : -1;
+          renderStage();
+        }
+      });
     }
 
     function renderFallbackHtml(ph) {
