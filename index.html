@@ -181,7 +181,7 @@
         <h2 class="mt-1.5 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Como eles parecem na prática</h2>
       </div>
       <p class="max-w-md text-sm text-muted">
-        Alterne entre os projetos e use as setas ou arraste para percorrer as telas diretamente no card.
+        Alterne entre os projetos, navegue pelas setas ou arraste no card e clique na imagem para ampliar.
       </p>
     </div>
 
@@ -331,6 +331,19 @@
     Júlio Almada • Curitiba – PR • julioalmada.dev
   </footer>
 
+  <!-- MODAL DE ZOOM -->
+  <div id="zoom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/85 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+    <div class="max-h-[92vh] w-full max-w-5xl overflow-auto rounded-2xl border border-stone-200 bg-white p-4 text-ink shadow-2xl sm:p-5">
+      <div class="mb-3 flex items-center justify-between gap-4 border-b border-stone-200 pb-3">
+        <span id="zoom-caption" class="font-mono text-xs text-muted"></span>
+        <button id="zoom-close" type="button" class="rounded-lg border border-stone-300 bg-alabaster px-3 py-1.5 font-mono text-xs font-medium text-ink transition hover:bg-stone-200/70">
+          Fechar [ESC]
+        </button>
+      </div>
+      <img id="zoom-img" src="" alt="" class="mx-auto max-h-[76vh] w-auto rounded-lg border border-stone-200 bg-alabaster object-contain" />
+    </div>
+  </div>
+
   <script>
     const DATA = {
       fila: {
@@ -348,29 +361,29 @@
         screens: [
           {
             label: "Painel TV",
-            src: "assets/fila-tv.png",
+            src: "assets/fila-tv",
             caption: "Painel TV — Fila da vez, profissionais em atendimento e pausa (versão anonimizada)"
           },
           {
             label: "Recepção",
-            src: "assets/fila-recepcao.png",
+            src: "assets/fila-recepcao",
             caption: "Recepção — Chamar próxima, passar a vez, pausa e concluir (versão anonimizada)"
           },
           {
             label: "Relatório Diário",
-            src: "assets/fila-relatorio.png",
+            src: "assets/fila-relatorio",
             caption: "Relatório Diário — Total de serviços e pedidos de cliente (versão anonimizada)"
           },
           {
             label: "Login PIN",
-            src: "assets/fila-login.png",
+            src: "assets/fila-login",
             caption: "Login do Profissional — Acesso rápido por PIN numérico (versão anonimizada)"
           }
         ],
         placeholder: {
           kicker: "Fila em rede local (LAN + TV)",
           title: "Telas anonimizadas prontas para entrar em assets/",
-          body: "Salve os prints em assets/fila-tv.png, assets/fila-recepcao.png, assets/fila-relatorio.png e assets/fila-login.png."
+          body: "Confira os arquivos da fila dentro da pasta assets/."
         }
       },
       financeiro: {
@@ -388,19 +401,19 @@
         screens: [
           {
             label: "Painel do Dia",
-            src: "assets/financeiro-painel.png",
+            src: "assets/financeiro-painel",
             caption: "Backoffice Financeiro — Painel do Dia (versão anonimizada)"
           },
           {
             label: "Inteligência de Caixa",
-            src: "assets/financeiro-caixa.png",
+            src: "assets/financeiro-caixa",
             caption: "Backoffice Financeiro — Panorama & Caixa (versão anonimizada)"
           }
         ],
         placeholder: {
           kicker: "Financeiro, conciliação & auditoria",
           title: "Capturas anonimizadas prontas para assets/",
-          body: "Salve os prints sem dados reais em assets/financeiro-painel.png e assets/financeiro-caixa.png para ativar o preview."
+          body: "Salve os prints sem dados reais em assets/ para ativar o preview."
         }
       },
       analytics: {
@@ -418,17 +431,17 @@
         screens: [
           {
             label: "Visão Executiva",
-            src: "assets/dash-visao-executiva.png",
+            src: "assets/dash-visao-executiva",
             caption: "Operational Analytics Dashboard — Visão Executiva"
           },
           {
             label: "Pipeline Comercial",
-            src: "assets/dash-pipeline.png",
+            src: "assets/dash-pipeline",
             caption: "Operational Analytics Dashboard — Pipeline Comercial"
           },
           {
             label: "Capacidade & Forecast",
-            src: "assets/dash-capacidade.png",
+            src: "assets/dash-capacidade",
             caption: "Operational Analytics Dashboard — Capacidade & Forecast"
           }
         ],
@@ -442,9 +455,34 @@
 
     let currentProject = "fila";
     let currentScreen = 0;
-    let dragStartX = null;
 
     const stage = document.getElementById("project-stage");
+    const modal = document.getElementById("zoom-modal");
+    const modalImg = document.getElementById("zoom-img");
+    const modalCaption = document.getElementById("zoom-caption");
+    const modalClose = document.getElementById("zoom-close");
+
+    function openZoom(src, caption) {
+      modalImg.src = src;
+      modalImg.alt = caption;
+      modalCaption.textContent = caption;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeZoom() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      modalImg.src = "";
+    }
+
+    modalClose.addEventListener("click", closeZoom);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeZoom();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) closeZoom();
+    });
 
     function renderStage() {
       const p = DATA[currentProject];
@@ -468,13 +506,13 @@
               </button>
             `).join("")}
           </div>
-          <span class="font-mono text-xs text-muted tabular-nums">${currentScreen + 1} / ${total}</span>
+          <span class="font-mono text-xs text-muted tabular-nums">${currentScreen + 1} / ${total} • clique na foto para ampliar</span>
         </div>
       ` : "";
 
       const mediaBox = activeScreenObj ? `
         <div class="overflow-hidden rounded-xl border border-stone-200 bg-stone-100 shadow-card">
-          <div class="flex items-center justify-between border-b border-stone-200 bg-stone-100/90 px-4 py-2">
+          <div class="flex items-center justify-between border-b border-stone-200 bg-stone-100 px-4 py-2">
             <div class="flex items-center gap-1.5">
               <span class="h-2.5 w-2.5 rounded-full bg-stone-300"></span>
               <span class="h-2.5 w-2.5 rounded-full bg-stone-300"></span>
@@ -483,19 +521,19 @@
             <span class="font-mono text-[11px] text-muted">${activeScreenObj.label}</span>
           </div>
 
-          <div data-carousel-viewport class="relative select-none overflow-hidden bg-alabaster" style="touch-action: pan-y;">
+          <div data-carousel-viewport class="group relative cursor-zoom-in select-none overflow-hidden bg-alabaster" style="touch-action: pan-y;">
             <img
               src="${activeScreenObj.src}"
               alt="${activeScreenObj.caption}"
               onerror="this.closest('.overflow-hidden').outerHTML = renderFallbackHtml(DATA['${currentProject}'].placeholder);"
-              class="pointer-events-none block h-64 w-full object-cover object-top sm:h-80"
+              class="pointer-events-none block h-64 w-full object-cover object-top transition duration-300 group-hover:scale-[1.01] sm:h-80"
             />
 
             ${total > 1 ? `
-              <button type="button" data-carousel-prev aria-label="Tela anterior" class="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-stone-300/90 bg-white/90 text-xl leading-none text-ink shadow-sm backdrop-blur-xs transition hover:bg-white">
+              <button type="button" data-carousel-prev aria-label="Tela anterior" class="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-stone-300 bg-white/95 text-xl leading-none text-ink shadow-sm transition hover:bg-white">
                 &#8249;
               </button>
-              <button type="button" data-carousel-next aria-label="Próxima tela" class="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-stone-300/90 bg-white/90 text-xl leading-none text-ink shadow-sm backdrop-blur-xs transition hover:bg-white">
+              <button type="button" data-carousel-next aria-label="Próxima tela" class="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-stone-300 bg-white/95 text-xl leading-none text-ink shadow-sm transition hover:bg-white">
                 &#8250;
               </button>
             ` : ""}
@@ -554,12 +592,14 @@
         });
       });
 
-      stage.querySelector("[data-carousel-prev]")?.addEventListener("click", () => {
+      stage.querySelector("[data-carousel-prev]")?.addEventListener("click", (e) => {
+        e.stopPropagation();
         currentScreen -= 1;
         renderStage();
       });
 
-      stage.querySelector("[data-carousel-next]")?.addEventListener("click", () => {
+      stage.querySelector("[data-carousel-next]")?.addEventListener("click", (e) => {
+        e.stopPropagation();
         currentScreen += 1;
         renderStage();
       });
@@ -572,16 +612,23 @@
       });
 
       const viewport = stage.querySelector("[data-carousel-viewport]");
+      let pointerDownX = null;
+
       viewport?.addEventListener("pointerdown", (e) => {
-        dragStartX = e.clientX;
+        if (e.target.closest("button")) return;
+        pointerDownX = e.clientX;
       });
+
       viewport?.addEventListener("pointerup", (e) => {
-        if (dragStartX === null) return;
-        const diff = e.clientX - dragStartX;
-        dragStartX = null;
+        if (e.target.closest("button") || pointerDownX === null) return;
+        const diff = e.clientX - pointerDownX;
+        pointerDownX = null;
+
         if (Math.abs(diff) > 40 && total > 1) {
           currentScreen += diff < 0 ? 1 : -1;
           renderStage();
+        } else if (Math.abs(diff) < 8 && activeScreenObj) {
+          openZoom(activeScreenObj.src, activeScreenObj.caption);
         }
       });
     }
