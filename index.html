@@ -181,7 +181,7 @@
         <h2 class="mt-1.5 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Como eles parecem na prática</h2>
       </div>
       <p class="max-w-md text-sm text-muted">
-        Alterne entre os projetos, navegue pelas setas ou arraste no card e clique na tela para ampliar.
+        Alterne entre os projetos, navegue pelas setas ou arraste no card e clique na imagem para ampliar.
       </p>
     </div>
 
@@ -331,16 +331,18 @@
     Júlio Almada • Curitiba – PR • julioalmada.dev
   </footer>
 
-  <!-- MODAL DE ZOOM -->
-  <div id="zoom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0B1117]/90 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
-    <div class="max-h-[92vh] w-full max-w-5xl overflow-auto rounded-2xl border border-white/15 bg-[#161F2A] p-4 text-white shadow-2xl sm:p-5">
+  <!-- MODAL DE VISUALIZAÇÃO AMPLIADA -->
+  <div id="zoom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0B1117]/90 p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Visualização ampliada">
+    <div class="relative max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-[#131C26] p-4 text-white shadow-2xl sm:p-6">
       <div class="mb-3 flex items-center justify-between gap-4 border-b border-white/10 pb-3">
-        <span id="zoom-caption" class="font-mono text-xs text-slate-300"></span>
-        <button id="zoom-close" type="button" class="rounded-lg bg-white/10 px-3 py-1.5 font-mono text-xs text-white transition hover:bg-white/20">
-          Fechar [ESC]
+        <span id="zoom-caption" class="truncate font-mono text-xs text-slate-300"></span>
+        <button id="zoom-close" type="button" aria-label="Fechar visualização" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-lg leading-none text-slate-300 transition hover:bg-white/15 hover:text-white">
+          &times;
         </button>
       </div>
-      <img id="zoom-img" src="" alt="" class="mx-auto max-h-[76vh] w-auto rounded-lg object-contain" />
+      <div class="flex max-h-[76vh] items-center justify-center overflow-auto">
+        <img id="zoom-img" src="" alt="" class="max-h-[74vh] w-auto rounded-lg object-contain" />
+      </div>
     </div>
   </div>
 
@@ -361,30 +363,30 @@
         screens: [
           {
             label: "Login PIN",
-            src: "assets/fila-login",
-            caption: "Login do Profissional — Acesso rápido por PIN numérico (versão anonimizada)"
+            src: "assets/fila-login.png",
+            caption: "Login do Profissional — Acesso rápido por PIN numérico"
+          },
+          {
+            label: "Mobile / Totem",
+            src: "assets/fila-mobile-toten.png",
+            caption: "Mobile & Totem — Consulta da fila e acompanhamento em tempo real"
           },
           {
             label: "Recepção",
-            src: "assets/fila-recepcao",
-            caption: "Recepção — Chamar próxima, passar a vez, pausa e concluir (versão anonimizada)"
+            src: "assets/fila-recepcao.png",
+            caption: "Recepção — Chamar próxima, passar a vez, pausa e concluir"
           },
           {
             label: "Painel TV",
-            src: "assets/fila-tv",
-            caption: "Painel TV — Fila da vez, profissionais em atendimento e pausa (versão anonimizada)"
+            src: "assets/fila-tv.png",
+            caption: "Painel TV — Fila da vez, profissionais em atendimento e pausa"
           },
           {
             label: "Relatório Diário",
-            src: "assets/fila-relatorio",
-            caption: "Relatório Diário — Total de serviços e pedidos de cliente (versão anonimizada)"
+            src: "assets/fila-relatorio.png",
+            caption: "Relatório Diário — Total de serviços e pedidos de cliente"
           }
-        ],
-        placeholder: {
-          kicker: "Fila em rede local (LAN + TV)",
-          title: "Telas anonimizadas prontas para entrar em assets/",
-          body: "Confira os arquivos da fila dentro da pasta assets/."
-        }
+        ]
       },
       financeiro: {
         tag: "Multi-CNPJ • Auditoria",
@@ -398,23 +400,7 @@
           "Fluxo de solicitação e aprovação de orçamentos separado do saldo efetivado até a conversão em conta.",
           "Conciliação bancária com extrato OFX/CSV ou lançamento manual, além de histórico de auditoria e backups."
         ],
-        screens: [
-          {
-            label: "Painel do Dia",
-            src: "assets/financeiro-painel",
-            caption: "Backoffice Financeiro — Painel do Dia (versão anonimizada)"
-          },
-          {
-            label: "Inteligência de Caixa",
-            src: "assets/financeiro-caixa",
-            caption: "Backoffice Financeiro — Panorama & Caixa (versão anonimizada)"
-          }
-        ],
-        placeholder: {
-          kicker: "Financeiro, conciliação & auditoria",
-          title: "Capturas anonimizadas prontas para assets/",
-          body: "Salve os prints sem dados reais em assets/ para ativar o preview."
-        }
+        screens: []
       },
       analytics: {
         tag: "BI • ETL • SQL",
@@ -431,25 +417,20 @@
         screens: [
           {
             label: "Visão Executiva",
-            src: "assets/dash-visao-executiva",
+            src: "assets/dash-visao-executiva.png",
             caption: "Operational Analytics Dashboard — Visão Executiva"
           },
           {
             label: "Pipeline Comercial",
-            src: "assets/dash-pipeline",
+            src: "assets/dash-pipeline.png",
             caption: "Operational Analytics Dashboard — Pipeline Comercial"
           },
           {
             label: "Capacidade & Forecast",
-            src: "assets/dash-capacidade",
+            src: "assets/dash-capacidade.png",
             caption: "Operational Analytics Dashboard — Capacidade & Forecast"
           }
-        ],
-        placeholder: {
-          kicker: "BI, ETL & Modelagem",
-          title: "Painéis e pipelines de dados",
-          body: "Consolidação de indicadores de projetos, capacidade da equipe e funil comercial."
-        }
+        ]
       }
     };
 
@@ -489,12 +470,7 @@
       const screens = p.screens || [];
       const total = screens.length;
 
-      if (total > 0) {
-        currentScreen = ((currentScreen % total) + total) % total;
-      } else {
-        currentScreen = 0;
-      }
-
+      currentScreen = total > 0 ? ((currentScreen % total) + total) % total : 0;
       const activeScreenObj = total > 0 ? screens[currentScreen] : null;
 
       const screenTabs = total > 0 ? `
@@ -511,40 +487,38 @@
       ` : "";
 
       const mediaBox = activeScreenObj ? `
-        <div class="overflow-hidden rounded-xl border border-white/10 bg-[#161F2A] shadow-card">
-          <div class="flex items-center justify-between border-b border-white/10 bg-[#1E293B] px-4 py-2.5">
+        <div class="overflow-hidden rounded-xl border border-white/10 bg-[#131C26] shadow-card">
+          <div class="flex items-center justify-between border-b border-white/10 bg-[#1B2634] px-4 py-2.5">
             <div class="flex items-center gap-1.5">
               <span class="h-2.5 w-2.5 rounded-full bg-rose-400/80"></span>
               <span class="h-2.5 w-2.5 rounded-full bg-amber-300/80"></span>
               <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
             </div>
-            <div class="flex items-center gap-3">
-              <span class="font-mono text-[11px] text-slate-300">${activeScreenObj.label}</span>
-              <button type="button" data-zoom-open class="rounded bg-white/10 px-2 py-0.5 font-mono text-[11px] text-slate-200 transition hover:bg-white/20">
-                Ampliar ⤢
-              </button>
-            </div>
+            <span class="font-mono text-[11px] text-slate-300">${activeScreenObj.label}</span>
           </div>
 
-          <div data-carousel-viewport class="group relative cursor-zoom-in select-none overflow-hidden bg-[#161F2A]" style="touch-action: pan-y;">
+          <div data-carousel-viewport class="group relative cursor-zoom-in select-none overflow-hidden bg-[#131C26]" style="touch-action: pan-y;">
             <img
+              data-slide-img
               src="${activeScreenObj.src}"
               alt="${activeScreenObj.caption}"
-              onerror="this.closest('.overflow-hidden').outerHTML = renderFallbackHtml(DATA['${currentProject}'].placeholder);"
               class="pointer-events-none block h-64 w-full object-cover object-top transition duration-300 group-hover:scale-[1.01] sm:h-80"
             />
+            <div data-img-missing class="hidden h-64 flex-col items-center justify-center px-6 text-center sm:h-80">
+              <p class="font-mono text-xs text-slate-400">Imagem indisponível no momento</p>
+            </div>
 
             ${total > 1 ? `
-              <button type="button" data-carousel-prev aria-label="Tela anterior" class="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#161F2A]/85 text-xl leading-none text-white shadow-sm backdrop-blur-xs transition hover:bg-[#1E293B]">
+              <button type="button" data-carousel-prev aria-label="Tela anterior" class="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#131C26]/85 text-xl leading-none text-white transition hover:bg-[#1B2634]">
                 &#8249;
               </button>
-              <button type="button" data-carousel-next aria-label="Próxima tela" class="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#161F2A]/85 text-xl leading-none text-white shadow-sm backdrop-blur-xs transition hover:bg-[#1E293B]">
+              <button type="button" data-carousel-next aria-label="Próxima tela" class="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#131C26]/85 text-xl leading-none text-white transition hover:bg-[#1B2634]">
                 &#8250;
               </button>
             ` : ""}
           </div>
 
-          <div class="flex items-center justify-between gap-3 border-t border-white/10 bg-[#1E293B] px-4 py-2.5 text-xs text-slate-300">
+          <div class="flex items-center justify-between gap-3 border-t border-white/10 bg-[#1B2634] px-4 py-2.5 text-xs text-slate-300">
             <span class="truncate">${activeScreenObj.caption}</span>
             ${total > 1 ? `
               <div class="flex shrink-0 items-center gap-1.5">
@@ -555,7 +529,16 @@
             ` : ""}
           </div>
         </div>
-      ` : renderFallbackHtml(p.placeholder);
+      ` : `
+        <div class="flex h-64 flex-col justify-between rounded-xl border border-stone-200 bg-alabaster p-6 sm:h-80">
+          <span class="w-fit rounded-md bg-white px-2.5 py-1 font-mono text-xs text-ink shadow-2xs">${p.tag}</span>
+          <div>
+            <p class="text-lg font-bold text-ink">${p.title}</p>
+            <p class="mt-2 max-w-md text-sm leading-relaxed text-muted">${p.desc}</p>
+          </div>
+          <p class="font-mono text-xs text-accent">Detalhes técnicos ao lado →</p>
+        </div>
+      `;
 
       stage.innerHTML = `
         <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -590,15 +573,30 @@
         </div>
       `;
 
+      const slideImg = stage.querySelector("[data-slide-img]");
+      const missingBox = stage.querySelector("[data-img-missing]");
+      let imageLoaded = false;
+
+      if (slideImg) {
+        if (slideImg.complete && slideImg.naturalWidth > 0) {
+          imageLoaded = true;
+        }
+        slideImg.addEventListener("load", () => {
+          imageLoaded = true;
+        });
+        slideImg.addEventListener("error", () => {
+          imageLoaded = false;
+          slideImg.classList.add("hidden");
+          missingBox?.classList.remove("hidden");
+          missingBox?.classList.add("flex");
+        });
+      }
+
       stage.querySelectorAll("[data-screen]").forEach((btn) => {
         btn.addEventListener("click", () => {
           currentScreen = Number(btn.getAttribute("data-screen"));
           renderStage();
         });
-      });
-
-      stage.querySelector("[data-zoom-open]")?.addEventListener("click", () => {
-        if (activeScreenObj) openZoom(activeScreenObj.src, activeScreenObj.caption);
       });
 
       stage.querySelector("[data-carousel-prev]")?.addEventListener("click", (e) => {
@@ -636,26 +634,10 @@
         if (Math.abs(diff) > 40 && total > 1) {
           currentScreen += diff < 0 ? 1 : -1;
           renderStage();
-        } else if (Math.abs(diff) < 8 && activeScreenObj) {
+        } else if (Math.abs(diff) < 8 && activeScreenObj && (imageLoaded || (slideImg && slideImg.complete && slideImg.naturalWidth > 0))) {
           openZoom(activeScreenObj.src, activeScreenObj.caption);
         }
       });
-    }
-
-    function renderFallbackHtml(ph) {
-      return `
-        <div class="flex h-64 flex-col justify-between rounded-xl border border-dashed border-stone-300 bg-alabaster p-6 sm:h-80">
-          <div class="flex items-center justify-between gap-2">
-            <span class="rounded-md bg-white px-2.5 py-1 font-mono text-xs text-ink shadow-2xs">${ph.kicker}</span>
-            <span class="font-mono text-[11px] text-muted">Visual em preparo</span>
-          </div>
-          <div>
-            <p class="text-lg font-bold text-ink">${ph.title}</p>
-            <p class="mt-2 max-w-md text-sm leading-relaxed text-muted">${ph.body}</p>
-          </div>
-          <p class="font-mono text-xs text-accent">Detalhes de arquitetura e uso disponíveis ao lado →</p>
-        </div>
-      `;
     }
 
     document.querySelectorAll("[data-project]").forEach((tab) => {
